@@ -70,6 +70,7 @@ function enter(i,walking=false){
  resetReactions();chapter=time;notice(places[i][3],3)
 }
 function spawn(i,retry=false){
+ if(!retry)spokenStops.clear()
  playMusic()
  $('panel').classList.remove('ending')
  $('souvenir').hidden=true;$('tip').hidden=false
@@ -116,12 +117,15 @@ function complete(i){
  if(ready(i))return
  done|=1<<i
  if(index===7&&i===0){
-  stillTime=0;lastActivity=time;replyEnd=time+2.6;bintReply='Ponor, can you hear that chirping?'
+  stillTime=0;lastActivity=time;bintSaysOnce('Ponor, can you hear that chirping?')
   tone(528,.035);notice('Jump over the bell and find the lost chick.',2.8)
   return
  }
  taskReaction(i);tone(658);pop(x,y-60,'#ffedac')
+ if(index===3&&i===0)bintSaysOnce('Those jeans really suit you.')
+ if(index===9&&full())bintSaysOnce('There you are, Ponor!')
  if(index===0&&done===(1<<i)){
+  bintSaysOnce('Save me a bag!')
   energy=100
   notice('Monkey plugs it in. Back to 100%! Grab two bags for the road.')
  }else if(full())notice(['{0}  →',places[index][4]],3)
@@ -152,8 +156,8 @@ function send(){
 function hurt(){
  if(iframe>0)return
  iframe=1.4;flash=.22;clean=false;tone(145)
- if(shields){react('cheer','That shield saved our call!');shields--;notice('Shield used! −25 Karma. Battery protected.');return}
- energy-=20;react('panic',energy<=20?'Ponor? You’re breaking up!':'Ouch! Still with me?');notice('Bad Karma! Battery −20%.')
+ if(shields){react('cheer');shields--;notice('Shield used! −25 Karma. Battery protected.');return}
+ energy-=20;react('panic');notice('Bad Karma! Battery −20%.')
  if(energy<=0){
   moments[index].energy=100;spawn(index,true);notice('Call dropped! Monkey plugs you in. Calling Bint back…')
  }
@@ -162,7 +166,7 @@ function red(i){return (time+i*1.92)%3.7<2}
 function tickRoad(dt){
  if(reconnectUntil){
   if(time<reconnectUntil)return
-  reconnectUntil=0;showCall();notice('Bint’s back on the line. Battery at 100%!',1.6)
+  reconnectUntil=0;showCall();until=0
  }
  const u=Number(keys.right)-Number(keys.left)
  if(u||vy||flight)lastActivity=time
@@ -224,10 +228,14 @@ function tickRoad(dt){
  }
  const [hx,hy]=heartPos[index]
  if(!stamp&&Math.hypot(local()-hx,y-44-hy)<49){
-  stamp=1;react('cheer','A gold heart! Is that for me?');hearts++;shields++;notice('+75 Good Karma! Your shield is ready.');tone(980);pop(x,y-45,'#ffdb7c')
+  stamp=1;react('cheer');hearts++;shields++;notice('+75 Good Karma! Your shield is ready.');tone(980);pop(x,y-45,'#ffdb7c')
  }
  if(!pack&&Math.hypot(local()-(index===9?1310:1404),y-43-(index===9?333:414))<45){
-  pack=true;react('cheer','I can hear you clearly again!');energy=Math.min(100,energy+25);notice(['Power bank connected · {0}% charge',energy],1.2);tone(710)
+  pack=true;react('cheer');tone(710)
+  if(energy<100){
+   energy=Math.min(100,energy+25)
+   notice(['Power bank connected · {0}% charge',energy],1.2)
+  }
  }
  for(const tx of traps[index])if(Math.abs(local()-tx)<30&&y>hazY(tx)-14)hurt()
  hints()
@@ -748,27 +756,13 @@ function renderRoad(){
  if(flash>0)box(0,0,450,540,index===8&&full()?'#ffffff90':'#ed40552d')
  topBar()
  routeLabel()
- if(!stillTime&&!reconnectUntil&&v>248&&trailY>195&&canSpeak(cam)){
-  const reply=time<replyEnd?bintReply:''
-  if(!reply&&!(time-chapter<3.1&&local()<390))return
-  const msg=reply||[
-   'Ponor! Can you hear Thongs?',
-   'Sing me the first line?',
-   'Was that a ping pong ball?',
-   'You’re wearing the jeans, right?',
-   'Say nǐ hǎo to Thongs!',
-   'You’ve got this, Ponor!',
-   'Shh… are they still filming?',
-   'Take a breath, Ponor.',
-   'Smile! I’m still here.',
-   'I can hear you twice now!'
-  ][index]
+ if(time<replyEnd&&!stillTime&&!reconnectUntil&&v>248&&trailY>195&&canSpeak(cam)){
   box(16,83,418,46,'#12384bf5',23)
   g.save();g.beginPath();g.arc(41,106,18,0,Math.PI*2);g.clip()
   if(bint.naturalWidth)g.drawImage(bint,22,18,428,428,23,88,36,36)
   g.restore()
   g.save();g.font='bold 19px system-ui, sans-serif';g.fillStyle='#e1ffef';g.textAlign='left'
-  g.fillText(tr(msg),70,113,350);g.restore()
+  g.fillText(tr(bintReply),70,113,350);g.restore()
  }
 }
 const saved=readSave()
@@ -789,13 +783,13 @@ if(saved?.moments?.length){
    $('low').hidden=true
    putText($('ring').querySelector('small'),'On call')
    $('ring').setAttribute('aria-label',tr('On a call with Bint'))
-   putText($('title'),resumeStop===9?'I can hear you twice!':'“Ponor, still there?”')
-   putText($('copy'),resumeStop===9?'I can hear Bint on my phone and over the speakers. Thongs are cheering. Monkey, hit the lights!':'“Yep, I’m here! Can you hear that crunching? That’s Monkey.” I’d better get moving. Thongs are waiting!')
+   putText($('title'),stop[0])
+   putText($('copy'),stop[3])
    putText($('go'),'Continue ›')
    $('again').hidden=false
    putText($('again'),'New run')
    $('again').onclick=()=>family.ask()
-   putText($('tip'),['Stop {0} of 10 · {1} · {2}',resumeStop+1,stop[0],stop[2]])
+   putText($('tip'),['Stop {0} · {1}',resumeStop+1,stop[2]])
   }
  }
 }

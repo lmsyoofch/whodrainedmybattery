@@ -5,27 +5,19 @@ function resetReactions(){
  taskTimes.length=0
  lastActivity=time;moodEnd=replyEnd=lastTask=0;mood=bintReply=''
 }
-function react(next,msg){
+function react(next){
  lastActivity=time;mood=next;moodEnd=time+(next==='snack'?1.65:1.2)
- if(msg&&!(msg===bintReply&&time<replyEnd+3)){
-  bintReply=msg;replyEnd=time+2.8
- }
+}
+// Keep dialogue separate from Monkey’s reactions. A retry stays in the same run.
+const spokenStops=new Set()
+function bintSaysOnce(line){
+ if(spokenStops.has(index))return
+ spokenStops.add(index)
+ bintReply=line;replyEnd=time+2.8
 }
 function taskReaction(i){
  taskTimes[i]=lastTask=time
- const lines=[
-  ['Is that Monkey crunching?','Save me a bag!'],
-  ['That’s our song!','That’s our song!'],
-  ['One more, Ponor!','I heard both shutters open!'],
-  ['Those jeans really suit you.','That colour suits you!'],
-  ['Now say hǎo!','Nǐ hǎo, Ponor!'],
-  ['','Right on the dot!'],
-  ['Did they say “Action”?','Did you get a speaking part?'],
-  ['There’s the little one!','The little one’s safe in the nest!'],
-  ['','Send me that photo!'],
-  ['Half the stage just lit up!','There you are, Ponor!']
- ]
- react(index===0?'snack':'cheer',lines[index][+full()])
+ react(index===0?'snack':'cheer')
 }
 function monkeyMood(){
  if(flight)return ''
