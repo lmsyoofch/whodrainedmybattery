@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en-GB" data-board="shared"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112441"><title>Ponor’s Arcade | Who Drained My Battery?!</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at top,#344d74,#112441 77%);color:#fff6ec;font:16px system-ui,sans-serif;overscroll-behavior:none}
+main{padding:10px 12px 6px;margin:auto;width:min(100%,505px,max(315px,calc(83svh - 147px)))}
+header,.top,nav,.row{display:flex;align-items:center;gap:7px}
+header,.top{justify-content:space-between}
+strong,small{font:700 13px/1.3 system-ui;letter-spacing:1px;color:#a9e8dc}
+h1,h2{font:bold italic clamp(26px,7.5vw,39px)/1 Georgia,serif;letter-spacing:-1px;color:#ffd1dc;margin:8px 0 12px}
+button,a{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button{font-size:15px;font-weight:650;border:1px solid #94b5c6;background:#1b3654;border-radius:24px;padding:8px 12px;text-decoration:none}
+button:active,button.on{transform:translateY(2px);filter:brightness(.85)}
+.top button{padding:7px 10px}
+section{position:relative;border-radius:19px;border:3px solid #ffe1c0;overflow:hidden;background:#a1dfda;isolation:isolate}
+canvas{width:100%;display:block;touch-action:none}
+article,dialog{border-radius:18px;background:#152c49;color:#fff6ec;padding:16px;box-shadow:0 5px #08192e55;border:1px solid #7099ae}
+article{position:absolute;inset:auto 4% 4%}
+article small,dialog small{color:#a9e8dc;letter-spacing:1px}
+#photo{float:right;width:clamp(44px,13vw,58px);aspect-ratio:1;background:url(puinoon.jpg) 46% 0 / 130%;border:4px double #ffc1d4;border-radius:50%;margin-left:6px}
+h2{color:#ffd1dc;font-size:clamp(22px,5vw,29px);margin:6px 0}
+p{line-height:1.35;margin:9px 0 13px;clear:both}
+article button,dialog button{padding:11px 17px;background:#a1e8db;color:#132942;border:none}
+#tip{margin:9px 2px 7px;text-align:center;font-size:clamp(14px,4.25cqi,17px);line-height:1.35;text-wrap:pretty}
+nav{touch-action:none;justify-content:center}
+nav button{touch-action:none;border:none;box-shadow:0 4px #08192e;height:54px;font-size:17px;border-radius:16px;color:#193049;padding:0;flex:1.42;background:#a1e8db}
+nav #jump{background:#ffc1d4}
+nav button.dir{flex:1;background:#e9f1ff;font-size:24px}
+footer{font:500 clamp(13px,3.65cqi,15px)/1.3 system-ui,sans-serif;text-align:center;color:#cee2ed;margin:10px 0 2px}
+dialog{width:min(93vw,415px);max-height:92dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6a94ab #152c49}
+dialog::backdrop{background:#08162fc9}
+.row{justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-height:715px),(max-width:375px){article{padding:11px}article p{margin:6px 0 10px}h2{font-size:21px}h1{font-size:25px}nav button{height:47px;font-size:clamp(15px,4.65cqi,17px)}#tip{margin:5px 0}footer{margin-top:6px}main{padding-top:6px}.top button{padding:7px}}
+
+#panel{max-height:95%;overflow:auto}
+#portrait{width:min(210px,50vw,33svh);margin:12px auto;border-radius:50%;outline:4px solid #a1e8db;cursor:move;touch-action:none;background:#152c40}
+#editor{width:min(92vw,360px);text-align:center}
+#editor .row{flex-wrap:wrap}#editor label{display:flex;align-items:center;gap:10px;text-align:left}
+#zoom{flex:1;min-width:60px;accent-color:#a1e8db}
+#editor p{font-size:16px;margin:10px 0}#editor button{padding:10px 13px}
+#editor .actions{margin-top:15px;justify-content:center}#editor .light{color:#ffe1ed;background:#2c4866}
+#chooseFace{background:#ffc1d4}#editor small{color:#abdcde;letter-spacing:0}
+#status{font-size:15px;color:#ffe3bc;text-align:center;margin:6px auto}
+main{container-type:inline-size}
+.top{display:block;margin:5px 0 9px}
+.top h1{text-align:center;margin:5px 0 7px;font-size:min(6.3vw,20px);font-size:min(6.9cqi,33px);letter-spacing:-.032em;line-height:1.14;white-space:nowrap}
+.top .row{display:grid;grid-template-columns:1.45fr .86fr .86fr 1.12fr;gap:5px}
+.top button{white-space:nowrap;line-height:1.2;min-height:39px;padding:7px 3px}
+.top #meme{background:#1e4159;border-color:#94cece}
+#low{display:inline-block;position:relative;margin-left:10px;font:700 13px/1.15 system-ui;color:#ffdbe7;border:1.5px solid #ffa6bc;border-radius:3px;padding:1px 4px 1px 8px;background:linear-gradient(90deg,#fa94a4 18%,transparent 18%);vertical-align:1px}
+#low:after{content:"";position:absolute;right:-4px;top:25%;height:50%;width:2px;border-radius:0 2px 2px 0;background:#ffa6bc}
+#panel.ending #low{display:none}
+main.playing h1{display:none}
+@container(max-width:325px){
+ #audio{font-size:13px;padding:7px 9px}
+ strong{letter-spacing:.8px}
+ .top button{font-size:14px}
+}
+#panel:not(.ending) h2{font-size:clamp(19px,6.3cqi,28px);letter-spacing:-.6px}
+#panel:not(.ending) p{font-size:clamp(15px,4.72cqi,18px);line-height:1.42;margin:7px 0 11px;text-wrap:pretty}
+@container(max-width:368px){
+ #panel:not(.ending){padding:11px 12px}
+ #photo{width:44px}
+}
+#tip{text-wrap:balance}
+@media(max-height:620px){
+ .top h1{margin:5px 0 7px}
+ .top button{min-height:33px}
+ footer{margin:7px 0 2px}
+}
+#scores{color:#192d49;background:#a4ebda;border-color:#a4ebda}
+dialog h2{font-size:23px;letter-spacing:-.5px}
+dialog .close{font:24px/1 system-ui;padding:4px;width:35px;height:35px;background:#2a4666;color:#fff6ec;flex:none}
+#join,#board{padding:14px;width:min(92vw,390px);max-height:min(88dvh,550px)}
+#join p,#board p{font-size:15px;margin:6px 0 10px}
+#nickname{display:block;user-select:text;-webkit-user-select:text;background:white;color:#162b46;padding:8px 10px;width:100%;font:16px system-ui;border:1px solid #90ccdc;border-radius:10px;margin:8px 0 12px}
+#join .actions{gap:7px}#join .actions button{padding:11px 6px;flex:1}
+#guest{background:#294865;color:#fff6ec}
+#board[open]{display:flex;flex-direction:column;gap:5px}
+#board .row h2{margin:0}
+#board #scope{margin:0 0 4px;color:#b5dedf}
+#results{overflow:auto;min-height:60px;border-radius:10px;background:#112441}
+table{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.2;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:9px 4px;border-bottom:1px solid #284461}
+th{position:sticky;top:0;background:#305071;color:#ffffff;font-size:14px}
+tr>:first-child{width:32px;text-align:center}tr>:nth-child(3){width:56px;text-align:center}
+tr>:last-child{width:79px;text-align:right;padding-right:9px}
+td:last-child{color:#a9e8dc;font-weight:800}
+tr.mine{background:#255569}#empty{text-align:center;padding:14px 4px}
+#board .row button:not(.close){padding:8px 14px}
+#board .row small{font-size:13px;letter-spacing:0}
+#board #feedback{margin:4px 0}
+#endScore{margin:4px 0 7px;font-weight:750;font-size:13px;color:#ffd1dc}
+@media(max-height:490px){#join{padding:9px 12px}#join h2{margin:0}#nickname{margin:5px 0 7px}}
+#again{background:#294865;color:#fff6ec}
+#panel .row{justify-content:flex-start;flex-wrap:wrap}
+@container(max-width:330px){
+ #panel .row button{padding:9px 12px}
+ #panel.ending h2{font-size:19px;margin:4px 0}
+}
+#line,#ring{display:flex;align-items:center;gap:7px;border:1px solid #78cdbc;background:#12364a;color:#fbfff7;border-radius:30px;font-size:15px;font-weight:650}
+#ring{position:absolute;top:9%;left:4%;padding:4px 11px 4px 4px;pointer-events:none;font-size:clamp(14px,4.35cqi,18px);box-shadow:0 3px 8px #17283826}
+#ring small{display:block;font:600 clamp(13px,3.85cqi,16px)/1.2 system-ui;color:#a3f5d6;letter-spacing:0}
+.caller{display:block;background:#fff url(default-face.png) center 30%/112% auto;border-radius:50%;width:26px;aspect-ratio:1;box-shadow:0 0 0 1px #fff3de}
+#ring .caller{width:clamp(26px,9cqi,42px);animation:ring 1.7s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 #77e7bd}80%,100%{box-shadow:0 0 0 7px #77e7bd00}}
+#panel:not(.ending) #go{background:#a1e8db;padding-left:13px;display:inline-flex;align-items:center;gap:8px}
+#panel:not(.ending) #go:before{content:"";width:15px;height:15px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23132942' d='M5 2Q2 2 2 6C2 13 11 22 18 22Q22 22 22 18L22 16L16 13L13 16Q9 14 8 11L11 8L8 2Z'/%3E%3C/svg%3E")}
+#line{padding:3px 11px 3px 4px;gap:3px}
+#lineText{margin:0 5px;white-space:nowrap}
+#line i{width:2px;height:11px;border-radius:4px;background:#94f2cc;animation:voice .72s alternate infinite ease-in-out}
+#line i:nth-child(4){height:17px;animation-delay:-.5s}#line i:nth-child(5){height:14px;animation-delay:-.2s}
+#line i:last-child{height:8px;animation-delay:-.4s}
+@keyframes voice{to{transform:scaleY(.32)}}
+#line.reconnect{border-color:#ff98b8;color:#ffc1d4}
+#line.reconnect i{display:none}
+@container(max-width:340px){#panel:not(.ending) h2{font-size:18px}#line{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#line i,#ring .caller{animation:none}}
+dialog:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #ffd3df;outline-offset:2px}
+dialog .close{display:grid;place-items:center;line-height:1;padding:0;border:1px solid #769db5}
+.sheetHead{position:sticky;top:0;z-index:2;padding:12px 0 10px;background:#152c49}
+.sheetHead h2{font-size:clamp(21px,6.4vw,26px);margin:0}
+#guide,#atlas{font-size:16px;line-height:1.45;padding:0 15px 13px}
+.mission{padding:10px 12px;border-radius:12px;background:#214960}
+.mission small,#atlas small{display:block;text-transform:uppercase;letter-spacing:.7px;font-size:13px}
+.mission p{margin:4px 0 0}
+.how{margin:12px 0 14px;display:grid;grid-template-columns:76px 1fr;align-items:center;gap:12px}
+.how dt{display:flex;gap:4px}
+dd{margin:0}
+kbd{display:grid;place-items:center;flex:1;min-height:32px;background:#e9f1ff;color:#142943;font:700 19px system-ui;border-radius:9px;box-shadow:0 3px #0a1d33}
+.jumpKey,.monkeyKey{font-size:15px}
+.jumpKey{background:#ffc1d4}.monkeyKey{background:#a1e8db}
+.powerTips{padding:7px 0;border-top:1px solid #355271}
+.powerTips div{display:flex;align-items:center;gap:9px;min-height:28px}
+.powerTips b{margin-left:auto;color:#a1e8db;font-variant-numeric:tabular-nums}
+.powerTips div:first-child b{color:#ffa6bf}
+.powerTips span{width:19px;height:19px;flex-shrink:0;display:grid;place-items:center;font-weight:800;color:#132943;line-height:1}
+.hitIcon{border-radius:50%;background:#ff99af}
+.packIcon{background:#88fabb;border-radius:4px}
+.powerTips .goldIcon{color:#ffcf5d;font-size:20px}
+.callDrop,#note{margin:0 0 10px;font-size:15px;color:#d0e5ef}
+details{border-top:1px solid #355271}
+summary{cursor:pointer;padding:10px 0;color:#a1e8db;font-weight:700}
+details p{margin:0 0 10px}
+.points{display:grid;grid-template-columns:1fr auto;gap:5px;margin:10px 0}
+.points dd{text-align:right;font-weight:700;color:#ffc1d4}
+#trail{display:flex;justify-content:space-between;align-items:center;margin:10px 0;background:linear-gradient(#537691,#537691) center / 100% 2px no-repeat}
+#trail span{font:bold 14px/22px system-ui;text-align:center;width:22px;height:22px;background:#2b4a68;color:#c7d7e8;border-radius:100%}
+#trail .past{background:#a1e8db;color:#152c49}
+#trail .now{background:#ffc1d4;color:#152c49;box-shadow:0 0 0 2px #152c49,0 0 0 3px #ffc1d4}
+#bag{margin:10px 0 14px}
+#route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 10px}
+#route button{display:flex;align-items:center;gap:7px;min-height:45px;text-align:left;padding:6px 8px;background:#264968;color:#fff6ec;border:1px solid #46718a;border-radius:11px;font-size:15px;line-height:1.28;overflow-wrap:anywhere}
+#route span{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;background:#102c44;color:#a1e8db;font-size:14px}
+#route button:disabled{background:#122741;border-color:#314b67;color:#9aafc6;cursor:default;opacity:1}
+#route button:disabled span{background:#233b57;color:#a7c1d4}
+#route .here{background:#a1e8db;border-color:#a1e8db;color:#112441}
+@media(max-width:355px),(max-height:610px){
+ #guide,#atlas{padding:0 12px 10px;font-size:15px}
+ .sheetHead{padding:9px 0 8px}
+ .mission{padding:8px 10px}
+ .how{margin:10px 0;gap:9px;grid-template-columns:70px 1fr}
+ #route button{font-size:14px;min-height:41px;gap:5px;padding:5px}
+ #route span{flex-basis:20px;height:20px}
+ #bag{margin:7px 0 10px}
+ #note,.callDrop{font-size:14px}
+ summary{padding:8px 0}
+}
+#panel.ending{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;padding:clamp(10px,3.5cqi,18px);bottom:4%;max-height:54%}
+#panel.ending :is(#label,#title,#copy){grid-column:1/-1}
+#panel.ending #title{font-size:clamp(19px,6.4cqi,30px)}
+#panel.ending #copy{font-size:clamp(14px,4.45cqi,18px);line-height:1.35;margin:2px 0 10px;text-wrap:pretty}
+#panel.ending #endScore{align-self:center;margin:0;font-size:clamp(14px,4.2cqi,17px);text-wrap:balance}
+#panel.ending .row{justify-self:end}
+#panel.ending #go{font-size:clamp(14px,4.2cqi,17px);padding:10px 13px}
+#panel.ending small{font-size:clamp(12px,3.55cqi,14px);letter-spacing:.3px}
+/* The language picker stays available during a call, even on narrow phones. */
+header{gap:5px}
+header #brand{font-size:clamp(12px,3.67cqi,15px);letter-spacing:clamp(.4px,.27cqi,1.3px);white-space:nowrap}
+header #audio{padding:7px 9px;white-space:nowrap;font-size:clamp(13px,4.1cqi,15px)}
+#language{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-left:auto;padding:6px 9px;min-height:36px;font-size:14px;color:#a9ede3;border-color:#81b7bf;white-space:nowrap}
+#languages{width:min(89vw,325px);padding:15px}
+#languages h2{margin:0}
+#languages button[lang]{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;background:#23445e;color:#fff6ec;border-radius:13px;margin-top:9px;font:650 16px/1.4 system-ui}
+#languages button[aria-pressed=true]{color:#142943;background:#a1e8db}
+#languages button[aria-pressed=true]::after{content:'✓';font-weight:800}
+html:not(:lang(en)) :is(h1,h2,small,strong,footer){font-family:system-ui,sans-serif;letter-spacing:0;font-style:normal;line-height:1.35}
+html:not(:lang(en)) .top h1{font-size:min(7.4cqi,33px);line-height:1.4;margin:4px 0 8px}
+html:not(:lang(en)) :is(#route button,#copy,#tip){line-height:1.45}
+html:not(:lang(en)) #panel.ending #copy{margin:2px 0 6px;line-height:1.35}
+html:lang(th) #panel:not(.ending) #title{font-size:clamp(16px,5.2cqi,22px)}
+html:lang(th) #panel.ending #title{font-size:min(5.75cqi,24px)}
+html:lang(th) #panel.ending small{font-size:clamp(12px,3.55cqi,15px)}
+html:lang(th) #panel.ending #copy{font-size:clamp(14px,4.4cqi,17px)}
+html:lang(th) #join .actions button{font-size:14px}
+html:lang(th) #tip{font-size:clamp(14px,4.2cqi,17px)}
+html:lang(th) .powerTips div{min-height:32px}
+html:lang(zh) #copy{line-height:1.55}
+@container(max-width:350px){
+ header #language{padding:6px 7px}
+ header #line{padding-right:5px;font-size:13px}
+ header #line i{display:none}
+ header #audio{padding-inline:7px}
+ header #brand{letter-spacing:.25px}
+}
+@container(max-width:305px){
+ header #language svg{display:none}
+ header #language{min-width:36px;padding-inline:5px}
+}
+/* Keep the controls stable while directions change. */
+main.playing{width:min(100%,505px,max(315px,calc(83svh - 172px)))}
+main.playing #tip{min-height:2.75em;display:grid;align-items:center}
+#panel .row button{font-size:clamp(14px,4.25cqi,17px);padding:10px 14px}
+footer a{color:#a9efdf;text-underline-offset:2px;white-space:nowrap}
+#label{letter-spacing:.6px}
+@media(max-height:715px){
+ .top{margin:4px 0 7px}
+ .top h1{margin:3px 0 6px}
+ .top button{min-height:37px}
+ main{padding-block:5px 3px}
+ footer{margin-bottom:0}
+}
+@container(max-width:350px){
+ #panel .row button{padding:9px 10px}
+ #panel:not(.ending) #go{padding-left:10px;gap:5px}
+ #panel small{font-size:12px}
+ #lineText{margin-inline:2px}
+}
+@container(max-width:310px){
+ #line .caller{width:21px}
+ header #brand{font-size:11.5px}
+ .top button{font-size:13px}
+ #panel.ending{padding:9px}
+}
+@media(max-width:355px){
+ #editor button,#join button:not(.close){padding-inline:6px;font-size:14px}
+ #route button{padding-inline:4px;gap:4px}
+ #route span{flex-basis:18px}
+}
+/* Opening screen: keep the header, story and instructions clear of their edges. */
+main:not(.playing){
+ width:min(100%,505px,max(315px,calc(83svh - 159px)));
+ padding-inline:clamp(12px,3.55vw,16px)
+}
+main:not(.playing) header{padding-bottom:5px;border-bottom:1px solid #a9e8dc55}
+main:not(.playing) .top{margin:0 0 9px}
+main:not(.playing) .top h1{
+ margin:0;
+ padding-block:clamp(8px,calc(4svh - 15px),13px) clamp(9px,calc(4svh - 14px),14px)
+}
+html:lang(en) main:not(.playing) .top h1{letter-spacing:-.015em}
+@media(max-height:610px){
+ main:not(.playing) .top h1{padding-block:8px 9px}
+}
+main:not(.playing) #panel:not(.ending){
+ inset-inline:3.5%;
+ padding:clamp(13px,4cqi,18px) clamp(15px,4.8cqi,21px)
+}
+main:not(.playing) #tip{margin:11px 4px 9px}
+main:not(.playing) footer{margin-top:10px}
+@container(max-width:330px){
+ main:not(.playing) #panel:not(.ending){padding:12px 14px}
+}
+#brand::after{display:block;content:'v1.1';font-size:12px;color:#dae4f0;letter-spacing:.4px;font-weight:500}
+#souvenir{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px auto 6px;padding:11px 22px;min-height:45px;border:0;background:#ffc1d4;color:#132942;font-size:16px}
+#keepsake{padding:13px 15px;text-align:center}
+#keepsake h2{margin:0;text-align:left}
+#print{display:block;width:100%;height:auto;max-height:58dvh;object-fit:contain;margin:12px auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#keepsake .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+#savePic{display:inline-block;font-size:16px;padding:11px 19px;background:#a1e8db;color:#132942;border-radius:24px;font-weight:700;text-decoration:none}
+#sharePic{background:#ffc1d4;font-size:16px}
+#printHint{margin:11px 0 3px;color:#d0e2ed;font-size:15px}
+</style>
+<main>
+<header><strong id="brand">PONOR’S ARCADE</strong><div id="line" role="status" hidden><span class="caller"></span><span id="lineText">Bint · On call</span><i></i><i></i><i></i><i></i></div><button type="button" id="language" aria-label="Language" aria-controls="languages" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span>EN</span></button><button id="audio">♫ Play sound</button></header>
+<div class="top"><h1>Who Drained My Battery?!</h1><div class="row"><button id="meme">Meme face</button><button id="help">Help</button><button id="map">Map</button><button id="scores">Top 20</button></div></div>
+<div id="status" role="status" hidden></div><section><canvas width="900" height="1080" aria-label="Walk towards the fanmeet. Use arrows to move, Space to jump and M to send Monkey ahead."></canvas>
+<div id="ring" aria-label="Incoming call from Bint"><span class="caller"></span><span>Bint<small>Calling…</small></span></div>
+<article id="panel"><div id="photo"></div><small id="label">PONOR · 8 AM</small><span id="low">20%</span><h2 id="title">Already at 20%?!</h2><p id="copy">I swear I just charged my phone! Bint’s calling. Monkey, can you plug in my power bank? Okay, okay… banana chips first.</p>
+<div id="endScore" role="status" hidden></div><div class="row"><button id="go">Answer Bint</button><button id="again" hidden>Replay</button></div></article>
+</section>
+<p id="tip" aria-live="polite">Stay on the line until you join Bint and Thongs at the fanmeet.</p>
+<button id="souvenir" type="button" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6H7L9 3H15L17 6H20Q22 6 22 8V18Q22 20 20 20H4Q2 20 2 18V8Q2 6 4 6Z"/><circle cx="12" cy="13" r="4"/></svg>Reunion photo</button>
+<nav id="pad" hidden><button class="dir" id="left" aria-label="Walk left">←</button><button class="dir" id="right" aria-label="Walk right">→</button><button id="jump">Jump</button><button id="send">Monkey</button></nav>
+<footer>Made for PNB fandom · <a href="https://x.com/hcfoo" target="_blank" rel="noopener">@hcfoo on X</a></footer>
+</main>
+<dialog id="keepsake" aria-labelledby="printTitle">
+<div class="row"><h2 id="printTitle">Reunion photo</h2><button class="close" id="closePic" aria-label="Close">×</button></div>
+<img id="print" alt="Ponor and Bint on stage with Monkey" hidden>
+<div class="actions"><a id="savePic" download="Ponor-Bint-Fanmeet.png" hidden>Save photo</a><button id="sharePic" hidden>Share</button></div>
+<p id="printHint" role="status"></p></dialog>
+<dialog id="languages" aria-labelledby="langTitle">
+<div class="row"><h2 id="langTitle">Language</h2><button type="button" class="close" aria-label="Close">×</button></div>
+<button type="button" lang="en-GB">English</button>
+<button type="button" lang="th">ไทย</button>
+<button type="button" lang="zh-Hans">简体中文</button>
+</dialog>
+<dialog id="join" aria-labelledby="joinTitle">
+<form id="registration"><div class="row"><h2 id="joinTitle">Who’s playing?</h2><button type="button" class="close" id="cancelName" aria-label="Close">×</button></div>
+<p id="joinHint"></p><input id="nickname" type="text" aria-label="Nickname" maxlength="16" placeholder="Nickname" autocomplete="off" autocapitalize="off" required>
+<div class="row actions"><button id="guest" type="button">Play as guest</button><button type="submit">Start game ›</button></div></form></dialog>
+<dialog id="board" aria-labelledby="boardTitle">
+<div class="row"><h2 id="boardTitle">Family Top 20</h2><button class="close" id="closeBoard" aria-label="Close">×</button></div>
+<p id="scope"></p><div id="results"><table><thead><tr><th>#</th><th>Player</th><th>Level</th><th>Karma</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Clear a level to get on the board.</p></div>
+<p id="feedback" role="status"></p>
+<div class="row"><small>Best Karma per nickname</small><button id="refresh">Refresh</button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="helpTitle">
+<div class="row sheetHead"><h2 id="helpTitle">How to play</h2><button class="close" aria-label="Close help">×</button></div>
+<div class="mission"><small id="mission">Stop 1 · Banana Chip Market</small><p id="task"></p></div>
+<dl class="how">
+ <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Hold an arrow to walk. Follow the directions below Ponor.</dd>
+ <dt><kbd class="jumpKey">Jump</kbd></dt><dd>Tap to jump. Once you have the jeans, tap again in mid-air.</dd>
+ <dt><kbd class="monkeyKey">Monkey</kbd></dt><dd>Move close to a pink ring. When it turns green, tap Monkey to help.</dd>
+</dl>
+<div class="powerTips">
+ <div><span class="hitIcon" aria-hidden="true">!</span> Avoid red obstacles <b>−20%</b></div>
+ <div><span class="packIcon" aria-hidden="true">ϟ</span> Pick up green power banks <b>+25%</b></div>
+ <div><span class="goldIcon" aria-hidden="true">♥</span> Gold hearts give Karma and a shield.</div>
+</div>
+<p class="callDrop">At 0%, the call drops. You’ll reconnect at your last checkpoint.</p>
+<details><summary>Karma and Top 20</summary>
+<p>Enter a nickname and start at the market to rank. Guest runs and map shortcuts are for practice.</p>
+<dl class="points"><dt>Clear a level</dt><dd>+1,000 Karma</dd><dt>Collect a gold heart</dt><dd>+50 Karma</dd><dt>Keep its shield</dt><dd>+25 Karma</dd><dt>Finish the duet</dt><dd>+1 per 1% charge</dd></dl>
+<p>Each heart adds 75 Karma straight away. If a shield blocks a hit, you lose its 25 Karma bonus but keep your battery charge.</p>
+<p>Finish the duet to save a reunion photo, even as a guest.</p></details>
+<details><summary>Keyboard controls</summary><p>Use ← and → to walk. Press Space to jump or sing. Press M to send Monkey.</p></details>
+</dialog>
+<dialog id="atlas" aria-labelledby="mapTitle">
+<div class="row sheetHead"><h2 id="mapTitle">Road to the fanmeet</h2><button class="close" aria-label="Close map">×</button></div>
+<small id="pin"></small><div id="trail" aria-hidden="true"></div><p id="bag"></p>
+<small>Choose a checkpoint</small><div id="route"></div><p id="note"></p>
+</dialog>
+<dialog id="editor" aria-labelledby="faceTitle">
+<div class="row"><h2 id="faceTitle">Ponor’s meme face</h2><button class="light" id="cancelFace">Cancel</button></div>
+<canvas id="portrait" aria-label="Circular preview. Drag your photo to centre it." width="512" height="512"></canvas>
+<input type="file" id="file" accept="image/*" hidden>
+<button id="chooseFace">Choose photo</button>
+<p id="faceHint" role="status">Your photo stays on this page until you reload.</p>
+<label id="cropTools" hidden>Zoom <input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label>
+<div class="row actions"><button id="original" class="light">Use original</button><button id="applyFace">Use this face</button></div></dialog>
+<audio id="track" preload="auto" loop playsinline src="duet.mp3"></audio>
+<script src="language.js?v=110d"></script>
+<script src="cast.js?v=110b"></script>
+<script src="controls.js?v=110"></script>
+<script src="scores.js?v=110"></script>
+<script src="journey.js?v=110c"></script>
+<script src="road.js?v=110d"></script>
+<script src="photo.js?v=110"></script>
+</html>
