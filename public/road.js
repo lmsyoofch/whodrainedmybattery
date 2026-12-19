@@ -135,7 +135,7 @@ function objective(){
  if(index===1&&j===3)return 'Climb under the tape. Tap Monkey when the ring turns green.'
  if(o[2]==='rally')return 'Step up to the table and return the ball.'
  if(o[2]==='switch'||o[2]==='target')return 'Jump closer. Tap Monkey when the ring turns green.'
- if(index===3&&j===1)return 'Jeans on! Tap Jump twice to go higher.'
+ if(index===3&&j===1)return 'Jeans on! Jump up to grab the bow.'
  if(index===3)return 'The arrows move you. Jump over the pink belts.'
  if(o[2]==='phrase')return 'Go to the board to build your greeting.'
  if(o[2]==='archery')return 'Walk to the bow stand to take a shot.'
@@ -182,8 +182,10 @@ function complete(i){
 function hasJeans(){return index>3||index===3&&ready(0)}
 function hop(){
  if(challenge){playCue(0);return}
- if(reconnectUntil||mode!=='walk'||jumps>=(hasJeans()?2:1))return
- vy=-534;jumps++;tone(jumps===1?360:520)
+ if(reconnectUntil||mode!=='walk'||jumps>=2)return
+ // Preserve the remaining rise on quick double taps. A late tap arrests the fall.
+ vy=jumps===1&&vy<0 ? -Math.hypot(534,vy) : -534
+ jumps++;tone(jumps===1?360:520)
 }
 function range(o){
  return Math.abs(targetPos(o)-local())<(o[2]==='target'?45:85)&&y-o[1]<168&&y-o[1]>-30

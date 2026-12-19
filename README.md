@@ -8,12 +8,12 @@ Opening or refreshing the page brings back Bint’s call at 8 am. Tap Answer Bin
 
 ## The extended journey
 
-The game still uses version 1.0. Five bags at the Banana Chip Market confirm you have the extended edition. Hold an arrow to walk and use Jump to reach gold rings. A pink ring turns green when Monkey is in range. The first bag recharges Ponor’s phone. After that the call uses 1% every two seconds of active play until the duet. Help and Map pause the game. Each hit costs 20% unless you have a shield. Each green power bank restores up to 25%. The first four stops have two chargers each. Later stops have one each.
+The game still uses version 1.0. Five bags at the Banana Chip Market confirm you have the extended edition. Hold an arrow to walk. Tap Jump once to jump and again in mid-air to jump higher from Level 1 onwards. A pink ring turns green when Monkey is in range. The first bag recharges Ponor’s phone. After that the call uses 1% every two seconds of active play until the duet. Help and Map pause the game. Each hit costs 20% unless you have a shield. Each green power bank restores up to 25%. The first four stops have two chargers each. Later stops have one each.
 
 1. Collect five bags of chips on the moving stalls. Use a lower stall to reach a higher one.
 2. Collect the notes and ask Monkey to fetch the tape. At the mic, tap Sing on four beats.
 3. Let Monkey open the shutters. Steer the paddle beneath the ball. The tables need one, two and three returns respectively. A miss repeats that ball.
-4. Unlock the double jump with the jeans. Ride the green walkways and jump over the pink ones to finish the outfit.
+4. Collect the jeans, bow, bag and lipstick. Ride the green walkways and jump over the pink ones to finish the outfit.
 5. Collect the gold characters, then arrange the three word cards to say 你好，我来了！
 6. Visit three bow stands. Hold to draw and release when the dot turns green. Adjust the power for each distance to lower the bridge.
 7. Cross on green. The second crossing starts a 29 second chase. Missing the deadline restarts the chase.
@@ -49,7 +49,7 @@ If you already have the previous complete v1.0 release with the repaired leaderb
 - The original soundtrack (duet.mp3) loops as you play. Tap the sound button to mute or resume.
 - Bint calls from the fanmeet with Thongs. Monkey carries Ponor’s power bank. Give him a bag of banana chips to restore her phone to 100%. At zero the call drops and automatically reconnects at the checkpoint. The first nine stops save at the crossing to the next stop. Finish the duet for level 10.
 - Earn 1,000 Karma per cleared stop, 50 per collected gold heart and 25 per remaining shield. The final battery percentage is added once after the duet. The maximum is 10,850 Karma. Each gold heart immediately adds 75 Karma including its shield. A shield blocks one hit and uses its 25 Karma bonus.
-- Use a different nickname for each person. Ponor’s Karma Top 20 keeps one best score per nickname, case sensitive. For tied scores, Redis sorts the nicknames in reverse binary order. Guest runs and map shortcuts do not post scores.
+- Use a different nickname for each person. The 🏆 Top 20 leaderboard keeps one best score per nickname, case sensitive. For tied scores, Redis sorts the nicknames in reverse binary order. Guest runs and map shortcuts do not post scores.
 - The player’s chosen meme photo stays on that page. The browser keeps the dialogue rotation, unlocked practice checkpoints, the last nickname and any pending scores. The server receives just the nickname and scoring details. Failed submissions retry on reopening the page, reconnecting or refreshing Top 20.
 - The API validates scoring ranges and calculates points from game results reported by the device. This is a casual leaderboard without account verification or anti-cheat. It writes only to ponor:banana-karma:top20:v1 and never changes Maruay’s scores.
 - The separate private ChatGPT preview and files opened directly from disk keep a device-only board. These local preview results are separate from the shared Vercel scores.

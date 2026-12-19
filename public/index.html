@@ -65,7 +65,7 @@ dialog::backdrop{background:#08162fc9}
 main{container-type:inline-size}
 .top{display:block;margin:5px 0 9px}
 .top h1{text-align:center;margin:5px 0 7px;font-size:min(6.3vw,20px);font-size:min(6.9cqi,33px);letter-spacing:-.032em;line-height:1.14;white-space:nowrap}
-.top .row{display:grid;grid-template-columns:1.45fr .86fr .86fr 1.12fr;gap:5px}
+.top .row{display:grid;grid-template-columns:1.4fr .8fr .8fr 1.28fr;gap:5px}
 .top button{white-space:nowrap;line-height:1.2;min-height:39px;padding:7px 3px}
 .top #meme{background:#1e4159;border-color:#94cece}
 #low{display:inline-block;position:relative;margin-left:10px;font:700 13px/1.15 system-ui;color:#ffdbe7;border:1.5px solid #ffa6bc;border-radius:3px;padding:1px 4px 1px 8px;background:linear-gradient(90deg,#fa94a4 18%,transparent 18%);vertical-align:1px}
@@ -89,6 +89,7 @@ main.playing h1{display:none}
  .top button{min-height:33px}
  footer{margin:7px 0 2px}
 }
+#boardTitle{white-space:nowrap}
 #scores{color:#192d49;background:#a4ebda;border-color:#a4ebda}
 dialog h2{font-size:23px;letter-spacing:-.5px}
 dialog .close{font:24px/1 system-ui;padding:4px;width:35px;height:35px;background:#2a4666;color:#fff6ec;flex:none}
@@ -315,7 +316,7 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 </style>
 <main>
 <header><strong id="brand">PONOR’S ARCADE</strong><div id="line" role="status" hidden><span class="caller"></span><span id="lineText">Bint · On call</span><i></i><i></i><i></i><i></i></div><button type="button" id="language" aria-label="Language" aria-controls="languages" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span>EN</span></button><button id="audio">♫ Play sound</button></header>
-<div class="top"><h1>Who Drained My Battery?!</h1><div class="row"><button id="meme">Meme face</button><button id="help">Help</button><button id="map">Map</button><button id="scores">Top 20</button></div></div>
+<div class="top"><h1>Who Drained My Battery?!</h1><div class="row"><button id="meme">Meme face</button><button id="help">Help</button><button id="map">Map</button><button id="scores"><span aria-hidden="true">🏆</span> Top 20</button></div></div>
 <div id="status" role="status" hidden></div><section><canvas width="900" height="1080" aria-label="Walk towards the fanmeet. Use arrows to move, Space to jump and M to send Monkey ahead."></canvas>
 <div id="ring" aria-label="Incoming call from Bint"><span class="caller"></span><span>Bint<small>Calling…</small></span></div>
 <article id="panel"><div id="photo"></div><small id="label">PONOR · 8 AM</small><span id="low">20%</span><h2 id="title">Already at 20%?!</h2><p id="copy">I swear I just charged my phone! Bint’s calling. Monkey, can you plug in my power bank? Okay, okay… banana chips first.</p>
@@ -342,7 +343,7 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 <p id="joinHint"></p><input id="nickname" type="text" aria-label="Nickname" maxlength="16" placeholder="Nickname" autocomplete="off" autocapitalize="off" required>
 <div class="row actions"><button id="guest" type="button">Play as guest</button><button type="submit">Start game ›</button></div></form></dialog>
 <dialog id="board" aria-labelledby="boardTitle">
-<div class="row"><h2 id="boardTitle">Ponor’s Karma Top 20</h2><button class="close" id="closeBoard" aria-label="Close">×</button></div>
+<div class="row"><h2 id="boardTitle"><span aria-hidden="true">🏆</span> Top 20</h2><button class="close" id="closeBoard" aria-label="Close">×</button></div>
 <p id="scope"></p><div id="results"><table><thead><tr><th>#</th><th>Player</th><th>Level</th><th>Karma</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Clear a level to get on the board.</p></div>
 <p id="feedback" role="status"></p>
 <div class="row"><small>Best Karma per nickname</small><button id="refresh">Refresh</button></div>
@@ -352,7 +353,7 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 <div class="mission"><small id="mission">Stop 1 · Banana Chip Market</small><p id="task"></p></div>
 <dl class="how">
  <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Hold an arrow to walk. Follow the directions below Ponor.</dd>
- <dt><kbd class="jumpKey">Jump</kbd></dt><dd>Tap to jump. Once you have the jeans, tap again in mid-air.</dd>
+ <dt><kbd class="jumpKey">Jump</kbd></dt><dd>Tap once to jump. Tap again in mid-air to jump higher.</dd>
  <dt><kbd class="monkeyKey">Monkey</kbd></dt><dd>Move close to a pink ring. When it turns green, tap Monkey to help.</dd>
 </dl>
 <div class="powerTips">
@@ -382,12 +383,12 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 <label id="cropTools" hidden>Zoom <input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label>
 <div class="row actions"><button id="original" class="light">Use original</button><button id="applyFace">Use this face</button></div></dialog>
 <audio id="track" preload="auto" loop playsinline src="duet.mp3"></audio>
-<script src="language.js?v=1.0-variety"></script>
+<script src="language.js?v=1.0-doublejump"></script>
 <script src="cast.js?v=1.0-journey"></script>
 <script src="controls.js?v=1.0-journey"></script>
 <script src="scores.js?v=1.0-variety"></script>
 <script src="journey.js?v=1.0-variety"></script>
 <script src="activities.js?v=1.0-variety"></script>
-<script src="road.js?v=1.0-variety"></script>
+<script src="road.js?v=1.0-doublejump"></script>
 <script src="photo.js?v=1.0-journey"></script>
 </html>
