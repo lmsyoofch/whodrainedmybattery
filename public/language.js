@@ -96,7 +96,7 @@ const localeUI = (() => {
    ["Nickname", ["ชื่อเล่น", "昵称"]],
    ["Play as guest", ["เล่นแบบผู้เยี่ยมชม", "游客试玩"]],
    ["Start game ›", ["เริ่มเกม ›", "开始游戏 ›"]],
-   ["Family Top 20", ["20 อันดับครอบครัว", "家庭排行榜前 20 名"]],
+   ["Ponor’s Karma Top 20", ["20 อันดับแต้มบุญของ Ponor", "Ponor 福气榜前 20 名"]],
    ["Player", ["ผู้เล่น", "玩家"]],
    ["Level", ["ด่าน", "关卡"]],
    ["Karma", ["แต้มบุญ", "福气值"]],
@@ -112,7 +112,6 @@ const localeUI = (() => {
    ["Unranked", ["ไม่จัดอันดับ", "未参与排名"]],
    ["Saving…", ["กำลังบันทึก…", "保存中…"]],
    ["Pending", ["รอบันทึก", "待上传"]],
-   ["Family", ["ครอบครัว", "家庭"]],
    ["Device", ["ในเครื่อง", "本机"]],
    ["Best kept", ["ใช้สถิติเดิม", "保留最高分"]],
    ["Outside Top 20", ["ไม่ติด 20 อันดับ", "未进前 20 名"]],
@@ -277,15 +276,11 @@ const localeUI = (() => {
    ["Ready  ✓", ["พร้อมแล้ว ✓", "准备好了 ✓"]],
    ["Shield", ["โล่", "护盾"]],
    // Replay, map and practice
-   ["Guess what I forgot?", ["ทายสิว่าลืมอะไร", "猜猜我忘了什么？"]],
-   ["I packed two power banks this time. Bint’s calling and Monkey’s already looking in my bag. Oh no… the banana chips!", ["คราวนี้พกพาวเวอร์แบงก์มาสองอันเลย บิ๊นท์โทรมาแล้ว เจ้าจ๋อคุ้ยกระเป๋าใหญ่เลย… แย่แล้ว ลืมกล้วยฉาบ!", "这次我带了两个充电宝。Bint 来电话了，小猴又在翻我的包……糟了，忘带香蕉片了！"]],
    ["PONOR · {0}", ["Ponor · {0}", "Ponor · {0}"]],
    ["I can hear you twice!", ["ได้ยินเสียงเธอสองทางเลย!", "我听到两个你了！"]],
    ["“Ponor, still there?”", ["“Ponor ยังอยู่ไหม”", "“Ponor，你还在吗？”"]],
    ["I can hear Bint on my phone and over the speakers. Thongs are cheering. Monkey, hit the lights!", ["ได้ยินเสียงบิ๊นท์ทั้งในสายและจากลำโพง ไอ้ทองส่งเสียงเชียร์แล้ว เจ้าจ๋อ เปิดไฟเลย!", "手机和音箱里都是 Bint 的声音。Thongs 已经在欢呼了。小猴，开灯！"]],
    ["“Yep, I’m here! Can you hear that crunching? That’s Monkey.” I’d better get moving. Thongs are waiting!", ["“อยู่จ้า! ได้ยินเสียงกรอบ ๆ ไหม เจ้าจ๋อกินอยู่น่ะ” รีบไปดีกว่า ไอ้ทองรออยู่!", "“在呀！听到咔嚓声了吗？是小猴在吃零食。”得赶紧出发了，Thongs 在等我呢！"]],
-   ["Continue ›", ["เล่นต่อ ›", "继续 ›"]],
-   ["New run", ["เริ่มใหม่", "重新开始"]],
    ["Stop {0} of 10 · {1} · {2}", ["จุดที่ {0}/10 · {1} · {2}", "第 {0}/10 站 · {1} · {2}"]],
    ["Final duet", ["เพลงคู่ส่งท้าย", "压轴合唱"]],
    ["Stop {0} · {1}", ["จุดที่ {0} · {1}", "第 {0} 站 · {1}"]],
@@ -300,9 +295,102 @@ const localeUI = (() => {
    ["backing track", ["เทปเพลง", "伴奏带"]],
    ["jeans", ["กางเกงยีนส์", "牛仔裤"]],
    ["stage pass", ["บัตรผ่าน", "后台通行证"]],
-   ["Progress saves at each stop. Start at the market for a Top 20 run. Other stops are for practice.", ["เกมบันทึกทุกจุด เริ่มที่ตลาดเพื่อลุ้นติด 20 อันดับแรก จุดอื่นใช้ฝึกซ้อม", "每站自动存档。从市场出发可参与前 20 名排名，其他站仅供练习。"]],
+   ["Refreshing the page restarts at Level 1. Enter a nickname at the market to rank. Unlocked stops stay available for practice.", ["รีเฟรชหน้าเกมเพื่อเริ่มใหม่ที่ด่าน 1 ใส่ชื่อเล่นที่ตลาดเพื่อเข้าร่วมจัดอันดับ ด่านที่ปลดล็อกแล้วยังเลือกเล่นเพื่อฝึกได้", "刷新页面后从第 1 关重新开始。在市场输入昵称即可参与排名。已解锁的关卡仍可用于练习。"]],
    ["Hold still…", ["อยู่นิ่ง ๆ นะ…", "别动哦……"]],
  ])
+
+ phrases.set("Collect five bags. Jump onto the moving stalls and over carts.",["เก็บกล้วยฉาบ 5 ถุง กระโดดขึ้นแผงลอยที่เลื่อนได้และข้ามรถเข็น", "收集 5 袋香蕉片。跳上移动摊位，跳过手推车。"])
+ phrases.set("Collect three notes and the tape. Sing four beats at the mic.",["เก็บโน้ต 3 ตัวกับเทป แล้วร้องตามจังหวะที่ไมค์ 4 ครั้ง", "集齐 3 个音符和磁带，在麦克风前唱准 4 拍。"])
+ phrases.set("Open both shutters. Return a ball at each of three tables.",["เปิดประตูทั้งสองบาน ตีลูกกลับโต๊ะละ 1 ครั้งให้ครบ 3 โต๊ะ", "打开两道卷帘门，在三张球桌各回球一次。"])
+ phrases.set("Find jeans, a bow, a bag and lipstick. Jump over moving racks.",["เก็บยีนส์ โบ กระเป๋าและลิปสติก กระโดดข้ามราวเสื้อผ้า", "收集牛仔裤、蝴蝶结、包包和口红。跳过移动衣架。"])
+ phrases.set("Follow the gold letters to say “Hi, I’m here!” 你好，我来了！",["เก็บอักษรในวงสีทองเพื่อบอกว่า “สวัสดี มาถึงแล้ว!” 你好，我来了！", "按顺序收集金圈里的字，拼出“你好，我来了！”"])
+ phrases.set("Use Monkey to light three moving targets and lower the bridge.",["ให้เจ้าจ๋อแตะเป้าเคลื่อนที่ 3 จุดเพื่อเปิดสะพาน", "让小猴点亮 3 个移动的靶子，放下吊桥。"])
+ phrases.set("Wait for green at each light. The chase starts at the second one.",["รอไฟเขียวทุกจุด วิ่งแข่งกับเวลาหลังผ่านไฟดวงที่สอง", "绿灯再过。通过第二盏灯后开始限时追逐。"])
+ phrases.set("Follow four pose cues on the stars. Jump over the flashes.",["โพสตามคำใบ้บนดาว 4 จุด กระโดดข้ามแสงแฟลช", "在 4 颗星上按提示摆姿势，跳过闪光灯。"])
+ phrases.set("Light three switches and find the stage pass. Bint is waiting!",["เปิดสวิตช์ 3 จุดแล้วหาบัตรขึ้นเวที บิ๊นท์รออยู่!", "打开 3 个开关并找到舞台通行证。Bint 在等你！"])
+ phrases.set("Photos done! Head backstage.",["ถ่ายเสร็จแล้ว ไปหลังเวทีกัน", "拍完啦！去后台吧。"])
+ phrases.set("Tap Return when the ball reaches the paddle.",["แตะตีคืนเมื่อลูกมาถึงไม้", "球到球拍时点“回球”。"])
+ phrases.set("Tap Sing when the note enters the pink circle.",["แตะร้องเพลงเมื่อโน้ตเข้าวงสีชมพู", "音符进入粉圈时点“唱歌”。"])
+ phrases.set("Jump onto the stage to meet Bint.",["กระโดดขึ้นเวทีไปหาบิ๊นท์", "跳上舞台去见 Bint。"])
+ phrases.set("Climb under the tape. Tap Monkey when the ring turns green.",["ขึ้นไปใต้เทป รอวงเปลี่ยนเป็นสีเขียวแล้วแตะเจ้าจ๋อ", "爬到磁带下方，等圆圈变绿再点“小猴”。"])
+ phrases.set("Step up to the table and return the ball.",["เดินไปที่โต๊ะแล้วตีลูกกลับ", "走到球桌前回球。"])
+ phrases.set("Jump closer. Tap Monkey when the ring turns green.",["กระโดดเข้าใกล้ รอวงเปลี่ยนเป็นสีเขียวแล้วแตะเจ้าจ๋อ", "跳近一点，等圆圈变绿再点“小猴”。"])
+ phrases.set("Find {0} in order.  你好，我来了！",["เก็บ {0} ตามลำดับ  你好，我来了！", "下一字是“{0}”。你好，我来了！"])
+ phrases.set("Reach the clapperboard before time runs out!",["ไปให้ถึงสเลตก่อนหมดเวลา!", "倒计时结束前赶到场记板！"])
+ phrases.set("Land on each glowing stone.",["กระโดดลงบนหินที่เรืองแสงทีละก้อน", "依次跳到发光的石头上。"])
+ phrases.set("Face left on the star and let go.",["ยืนบนดาว หันซ้ายแล้วปล่อยปุ่ม", "在星星上面向左边，松开按键。"])
+ phrases.set("Face right on the star and let go.",["ยืนบนดาว หันขวาแล้วปล่อยปุ่ม", "在星星上面向右边，松开按键。"])
+ phrases.set("Jump on the star for an action shot.",["กระโดดบนดาวให้กล้องจับภาพ", "站在星星上跳起来拍照。"])
+ phrases.set("Stand on the star and tap Monkey.",["ยืนบนดาวแล้วแตะเจ้าจ๋อ", "站在星星上点“小猴”。"])
+ phrases.set("Grab your stage pass on the ledge.",["เก็บบัตรขึ้นเวทีบนแท่น", "拿到平台上的舞台通行证。"])
+ phrases.set("Fully charged! Pick up four more bags.",["แบตเต็มแล้ว! เก็บอีก 4 ถุงนะ", "充满了！再拿 4 袋。"])
+ phrases.set("Action! Reach the clapperboard in 29 seconds.",["แอ็กชัน! ไปให้ถึงสเลตใน 29 วินาที", "开拍！29 秒内赶到场记板。"])
+ phrases.set("One more take! Race to the clapperboard.",["ถ่ายอีกเทค! วิ่งไปที่สเลต", "再来一条！快跑到场记板。"])
+ phrases.set("Return",["ตีคืน", "回球"])
+ phrases.set("A little early. Watch the circle.",["เร็วไปนิด รอดูวงกลม", "早了一点，注意圆圈。"])
+ phrases.set("Almost! Try the next one.",["เกือบแล้ว ลองอีกครั้ง", "差一点！再试一次。"])
+ phrases.set("the star",["ดาว", "星星"])
+ phrases.set("the mic",["ไมค์", "麦克风"])
+ phrases.set("the table",["โต๊ะปิงปอง", "球桌"])
+ phrases.set("the bow",["โบ", "蝴蝶结"])
+ phrases.set("the bag",["กระเป๋า", "包包"])
+ phrases.set("the clapperboard",["สเลต", "场记板"])
+ phrases.set("the stone",["ก้อนหิน", "石头"])
+ phrases.set("the pass",["บัตรขึ้นเวที", "通行证"])
+ phrases.set("The call uses 1% every two seconds. At 0%, retry this stop with a full battery.",["การคุยสายใช้แบต 1% ทุก 2 วินาที เมื่อแบตหมดจะเริ่มด่านนี้ใหม่พร้อมแบตเต็ม", "通话每两秒耗电 1%。电量耗尽后会满电重试本站。"])
+ phrases.set("Stage pass",["บัตรขึ้นเวที", "通行证"])
+ phrases.set("Strike a pose",["โพสท่า", "摆姿势"])
+ phrases.set("Jump from the lower stall to the higher one.",["กระโดดจากแผงล่างขึ้นไปแผงที่สูงกว่า","从矮摊位跳到高摊位。"])
+ phrases.set("Move the paddle with ← or →. It returns the ball for you.",["เลื่อนไม้ด้วย ← หรือ → ไม้จะตีลูกกลับเอง", "用 ← 或 → 移动球拍，接到球就会自动回击。"])
+ phrases.set("Tap the words in order to say “Hi, I’m here!”",["แตะคำตามลำดับเพื่อพูดว่า “สวัสดี เรามาแล้ว!”", "按顺序点词语，拼出“你好，我来了！”"])
+ phrases.set("Hold to draw the bow. Release when the dot turns green.",["กดค้างเพื่อดึงสายธนู ปล่อยเมื่อจุดเป็นสีเขียว", "按住拉弓，圆点变绿时松手。"])
+ phrases.set("Tap the singer’s name as the note reaches the circle.",["แตะชื่อนักร้องเมื่อโน้ตถึงวงกลม", "音符进入圆圈时，点对应歌手的名字。"])
+ phrases.set("Hold to aim",["กดค้างเพื่อเล็ง", "按住瞄准"])
+ phrases.set("Try {0} next.",["ลอง {0} ต่อเลย", "接下来试试“{0}”。"])
+ phrases.set("Follow the dotted line with your paddle.",["เลื่อนไม้ไปรอที่ปลายเส้นประ", "把球拍移到虚线末端。"])
+ phrases.set("A little more power!",["เพิ่มแรงอีกนิด!", "再用力一点！"])
+ phrases.set("A little less power!",["เบาอีกนิด!", "再轻一点！"])
+ phrases.set("Open the shutters and play three rallies.",["เปิดประตูและตีปิงปองสามรอบ", "打开卷帘门，完成三轮对打。"])
+ phrases.set("Collect the characters and build a sentence.",["เก็บตัวอักษรจีนแล้วเรียงเป็นประโยค", "收集汉字，拼成一句话。"])
+ phrases.set("Shoot three targets to lower the bridge.",["ยิงให้โดนทั้งสามเป้าเพื่อให้สะพานลง", "射中三个靶子，放下吊桥。"])
+ phrases.set("the classroom",["ห้องเรียน", "教室"])
+ phrases.set("the bow stand",["จุดยิงธนู", "射箭区"])
+ phrases.set("Go to the board to build your greeting.",["ไปที่กระดานเพื่อเรียงคำทักทาย", "到黑板前拼出问候语。"])
+ phrases.set("Walk to the bow stand to take a shot.",["ไปที่จุดยิงธนูเพื่อยิงเป้า", "走到射箭区开始射箭。"])
+ phrases.set("Your turn, {0}!",["ตา {0} แล้ว!", "轮到{0}了！"])
+ phrases.set("Ponor",["Ponor", "Ponor"])
+ phrases.set("Save me a bag, Ponor!",["เก็บไว้ให้เราถุงนึงนะ Ponor!", "Ponor，给我留一袋！"])
+ phrases.set("Is that Monkey crunching?",["เสียงเจ้าจ๋อเคี้ยวขนมเหรอ", "是小猴在嚼香蕉片吗？"])
+ phrases.set("Just one bag for Monkey, OK?",["ให้เจ้าจ๋อแค่ถุงเดียวนะ", "只给小猴一袋，好吗？"])
+ phrases.set("Sing me the first line?",["ร้องท่อนแรกให้ฟังหน่อยสิ", "唱第一句给我听听？"])
+ phrases.set("I’ll take the high notes!",["เดี๋ยวเราร้องเสียงสูงเอง!", "高音交给我！"])
+ phrases.set("Our song’s on the list!",["มีเพลงเราด้วย!", "歌单里有我们的歌！"])
+ phrases.set("Was that a ping pong ball?",["เมื่อกี้เสียงลูกปิงปองเหรอ", "刚才是乒乓球的声音吗？"])
+ phrases.set("Bet you can beat Monkey!",["พนันเลยว่าเธอชนะเจ้าจ๋อได้!", "我猜你能赢小猴！"])
+ phrases.set("Can I have the next game?",["เกมหน้าขอเล่นด้วยนะ", "下一局让我来，好吗？"])
+ phrases.set("I voted for the jeans!",["เราเชียร์กางเกงยีนส์นะ!", "我投牛仔裤一票！"])
+ phrases.set("Wear that bow I love?",["ติดโบอันที่เราชอบได้ไหม", "戴上我喜欢的蝴蝶结吧？"])
+ phrases.set("Save that lipstick for me!",["เก็บลิปแท่งนั้นไว้ให้เรานะ!", "那支口红给我留着！"])
+ phrases.set("How do I say hello?",["สวัสดีพูดยังไงนะ", "怎么打招呼呀？"])
+ phrases.set("Teach me a little Chinese?",["สอนภาษาจีนเราหน่อยสิ", "教我一句中文吧？"])
+ phrases.set("Try your greeting on me!",["ลองทักทายเราดูสิ!", "先跟我练习打招呼吧！"])
+ phrases.set("A bullseye for me?",["ยิงเข้ากลางเป้าให้เราหน่อยสิ", "为我射个靶心吧？"])
+ phrases.set("Steady hands, Ponor!",["มือนิ่ง ๆ นะ Ponor!", "Ponor，手要稳哦！"])
+ phrases.set("I’m holding my breath!",["เรากลั้นหายใจรอเลย!", "我都屏住呼吸了！"])
+ phrases.set("Are you filming a chase?",["ถ่ายฉากไล่ล่าอยู่เหรอ", "在拍追逐戏吗？"])
+ phrases.set("Lieutenant Peem, is that you?",["หมวดพีมเหรอคะเนี่ย", "是你吗，Peem 警官？"])
+ phrases.set("Did they just yell ‘Action’?",["เมื่อกี้ได้ยินว่าแอ็กชันเหรอ", "刚才有人喊开拍了吗？"])
+ phrases.set("Can you hear that chirping?",["ได้ยินเสียงนกร้องไหม", "听见小鸟叫了吗？"])
+ phrases.set("I’ll breathe with you, Ponor.",["เราจะหายใจไปพร้อมเธอนะ Ponor", "Ponor，我陪你一起深呼吸。"])
+ phrases.set("It’s so peaceful there.",["ที่นั่นสงบจังเลย", "你那边好安静呀。"])
+ phrases.set("Send me that photo!",["ส่งรูปนั้นให้เราด้วยนะ!", "那张照片发给我吧！"])
+ phrases.set("Do our heart pose!",["ทำท่าหัวใจของเราสิ!", "摆个我们的爱心姿势吧！"])
+ phrases.set("Get Monkey in the shot!",["ให้เจ้าจ๋อเข้ากล้องด้วยนะ!", "让小猴也入镜吧！"])
+ phrases.set("I’m just behind the curtain!",["เราอยู่หลังม่านนี่เอง!", "我就在幕布后面！"])
+ phrases.set("Thongs are calling your name!",["Thongs เรียกชื่อเธอกันใหญ่เลย!", "Thongs 在喊你的名字呢！"])
+ phrases.set("Your mic is right next to mine!",["ไมค์เธออยู่ข้างไมค์เราเลย!", "你的话筒就在我的旁边！"])
+ phrases.set("The arrows move you. Jump over the pink belts.",["ทางเลื่อนพาไปตามลูกศร กระโดดข้ามทางสีชมพู","传送带按箭头方向移动。跳过粉色传送带。"])
+ phrases.set("Use ← and → to walk or move the paddle. Space jumps or sings. M sends Monkey. Use 1, 2 and 3 for words. Hold Space to aim and release to shoot. In the duet, use Space for Ponor and M for Bint.",["ใช้ ← และ → เพื่อเดินหรือเลื่อนไม้ปิงปอง กด Space เพื่อกระโดดหรือร้องเพลง กด M เพื่อเรียกเจ้าจ๋อ ใช้ 1 2 3 เลือกคำ กด Space ค้างเพื่อเล็งแล้วปล่อยเพื่อยิง ตอนร้องคู่กด Space สำหรับ Ponor และ M สำหรับบิ๊นท์","用 ← 和 → 移动或控制球拍。空格键跳跃或唱歌，M 键呼叫小猴。用数字键 1、2、3 选词。按住空格键瞄准，松手射箭。合唱时按空格键选 Ponor，按 M 键选 Bint。"])
  const button = document.getElementById('language')
  const picker = document.getElementById('languages')
  const options = [...picker.querySelectorAll('button[lang]')]

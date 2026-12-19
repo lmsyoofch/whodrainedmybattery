@@ -61,7 +61,7 @@ const family=(()=>{
   $('refresh').disabled=busy
   if(!result||result.level!==10)return
   const rank=rows.findIndex(r=>r.player===result.player&&r.score===points(result))
-  let status=!result.player?'Unranked':busy?'Saving…':offline?'Pending':rank>=0?'#'+(rank+1)+' · '+tr(shared?'Family':'Device'):rows.some(r=>r.player===result.player)?'Best kept':'Outside Top 20'
+  let status=!result.player?'Unranked':busy?'Saving…':offline?'Pending':rank>=0?'#'+(rank+1)+' · '+tr(shared?'Ponor’s Arcade':'Device'):rows.some(r=>r.player===result.player)?'Best kept':'Outside Top 20'
   $('endScore').replaceChildren(points(result).toLocaleString('en-GB')+' '+tr('Karma'),document.createElement('br'),tr(status))
   $('endScore').hidden=false
  }

@@ -8,12 +8,72 @@ function resetReactions(){
 function react(next){
  lastActivity=time;mood=next;moodEnd=time+(next==='snack'?1.65:1.2)
 }
-// Keep dialogue separate from Monkey’s reactions. A retry stays in the same run.
-const spokenStops=new Set()
-function bintSaysOnce(line){
- if(spokenStops.has(index))return
- spokenStops.add(index)
- bintReply=line;replyEnd=time+2.8
+// Bint is already on the line. One greeting per arrival, never on a battery retry.
+const stageGreetings=[
+ [
+  "Save me a bag, Ponor!",
+  "Is that Monkey crunching?",
+  "Just one bag for Monkey, OK?"
+ ],
+ [
+  "Sing me the first line?",
+  "I’ll take the high notes!",
+  "Our song’s on the list!"
+ ],
+ [
+  "Was that a ping pong ball?",
+  "Bet you can beat Monkey!",
+  "Can I have the next game?"
+ ],
+ [
+  "I voted for the jeans!",
+  "Wear that bow I love?",
+  "Save that lipstick for me!"
+ ],
+ [
+  "How do I say hello?",
+  "Teach me a little Chinese?",
+  "Try your greeting on me!"
+ ],
+ [
+  "A bullseye for me?",
+  "Steady hands, Ponor!",
+  "I’m holding my breath!"
+ ],
+ [
+  "Are you filming a chase?",
+  "Lieutenant Peem, is that you?",
+  "Did they just yell ‘Action’?"
+ ],
+ [
+  "Can you hear that chirping?",
+  "I’ll breathe with you, Ponor.",
+  "It’s so peaceful there."
+ ],
+ [
+  "Send me that photo!",
+  "Do our heart pose!",
+  "Get Monkey in the shot!"
+ ],
+ [
+  "I’m just behind the curtain!",
+  "Thongs are calling your name!",
+  "Your mic is right next to mine!"
+ ]
+]
+const greetingKey='ponor:callRotation'
+const rotations=Array(10).fill(0)
+try{
+ const saved=JSON.parse(localStorage.getItem(greetingKey))
+ if(Array.isArray(saved))saved.slice(0,10).forEach((n,i)=>{if(Number.isSafeInteger(n)&&n>=0)rotations[i]=n%stageGreetings[i].length})
+}catch{}
+function greetOnArrival(){
+ if(reconnectUntil)return
+ const lines=stageGreetings[index]
+ bintReply=lines[rotations[index]]
+ rotations[index]=(rotations[index]+1)%lines.length
+ try{localStorage.setItem(greetingKey,JSON.stringify(rotations))}catch{}
+ replyEnd=time+4.25
 }
 function taskReaction(i){
  taskTimes[i]=lastTask=time
@@ -26,10 +86,10 @@ function monkeyMood(){
  return time-lastActivity>4.5?'sleep':''
 }
 function canSpeak(cam){
- // The top of the tape, the camera signals and the player always take priority.
+ // The call ends at y=125, above the first crossing light and the temple.
  return !tasks[index].some((o,j)=>{
   const pos=targetPos(o)+base()-cam
-  return !ready(j)&&pos>-25&&pos<475&&(o[1]<160||o[2]==='beam')
+  return !ready(j)&&pos>-25&&pos<475&&o[1]<160
  })
 }
 function hairBow(){
@@ -154,7 +214,7 @@ function clubWalk(k,t){
   box(202,380,13,21,'#466986',4);box(205,376,7,5,'#e2b784',1)
   g.restore()
  }else{
-  const lift=index===2&&ready(1)?(quietMotion?1:clamp((t-taskTimes[1])*2.5,0,1)):0
+  const lift=index===2&&ready(4)?(quietMotion?1:clamp((t-taskTimes[4])*2.5,0,1)):0
   box(20,232,183,191,'#286669',8)
   box(29,243,165,180,'#345667',3)
   g.save();g.beginPath();g.rect(29,243,165,180);g.clip()
@@ -162,6 +222,79 @@ function clubWalk(k,t){
   g.restore()
   box(10,227,203,16,'#99d1b4',5)
  }
+}
+// Static market illustrations are rendered once, including the small gold-ring pickup.
+let chipArt
+function bananaChipArt(){
+ if(chipArt)return chipArt
+ function sprite(w,h,paint){
+  const canvas=document.createElement('canvas')
+  canvas.width=2*w;canvas.height=2*h
+  const pen=canvas.getContext('2d')
+  pen.scale(2,2)
+  pen.lineCap='round'
+  paint(pen)
+  return canvas
+ }
+ function ellipse(c,x,y,w,h,fill,angle=0){
+  c.beginPath();c.ellipse(x,y,w,h,angle,0,2*Math.PI);c.fillStyle=fill;c.fill()
+ }
+ function slice(c,x,y,r,tilt){
+  c.save();c.translate(x,y);c.rotate(tilt);c.scale(r,r*.86)
+  ellipse(c,0,.08,1.05,1.04,'#a95121')
+  ellipse(c,0,0,1,1,'#f5a92c')
+  ellipse(c,0,-.04,.89,.87,'#ffdc72')
+  ellipse(c,0,0,.54,.54,'#ffc351')
+  for(let n=0;n<5;n++){
+   c.rotate(Math.PI*.4)
+   ellipse(c,.26,0,.14,.066,'#a75321',.23)
+  }
+  c.restore()
+ }
+ const bag=sprite(44,56,c=>{
+  c.fillStyle='#fff3d9';c.beginPath();c.roundRect(0,0,44,56,4);c.fill()
+  c.fillStyle='#f2a339';c.fillRect(2,5,40,46)
+  for(let j=0;j<3;j++){
+   slice(c,11+j*11,16+Math.cos(j*3)*3,9,j)
+   slice(c,12+j*10,41+Math.sin(j*3)*3,9,-j)
+  }
+  for(const [colour,width] of [['#8e401a',13],['#ffeb55',9]]){
+   c.strokeStyle=colour;c.lineWidth=width;c.beginPath()
+   c.moveTo(9,30);c.quadraticCurveTo(28,40,33,17);c.stroke()
+  }
+  ellipse(c,32,14,5,2.8,'#337766',.4)
+  c.fillStyle='#ffffff99';c.fillRect(3,6,2,44)
+  c.fillStyle='#ccbaa3'
+  for(const y of [2,53])c.fillRect(2,y,40,1)
+ })
+ const basket=sprite(146,66,c=>{
+  ellipse(c,73,47,62,18,'#9b4d24')
+  ellipse(c,73,45,60,17,'#dd863b')
+  for(let i=-4;i<=4;i++){
+   c.strokeStyle='#ac5a24';c.lineWidth=2
+   c.beginPath();c.moveTo(73+13*i,43);c.lineTo(73+10*i,61-i*i*.26);c.stroke()
+  }
+  ellipse(c,73,38,72,18,'#ffb756')
+  ellipse(c,73,38,67,14,'#934823')
+  // Only the packets contain chips. Whole fruit goes on the counter.
+  for(const u of [40,99]){
+   for(let i=0;i<3;i++){
+    const x=u+i*4
+    for(const [colour,w] of [['#98531c',12],['#ffcb30',9],['#ffe979',3]]){
+     c.lineWidth=w;c.strokeStyle=colour;c.beginPath()
+     c.moveTo(x-20+i*3,25+i*6)
+     c.quadraticCurveTo(x+4,41+i*5,x+13,10+i)
+     c.stroke()
+    }
+    ellipse(c,x-20+i*3,25+i*6,2.3,3,'#6e4132')
+   }
+   c.fillStyle='#627c32';c.fillRect(u+11,3,11,8)
+  }
+  c.strokeStyle='#f4a041';c.lineWidth=5;c.beginPath()
+  c.ellipse(73,38,68,15,0,0,Math.PI);c.stroke()
+  c.strokeStyle='#ffe390';c.lineWidth=2;c.stroke()
+ })
+ return chipArt={bag,basket}
 }
 function drawVenue(i,a,b,k){
  const t=quietMotion?0:time
@@ -173,8 +306,8 @@ function drawVenue(i,a,b,k){
   box(0,b,383,428-b,'#a95445',9);box(11,b+11,361,389-b,'#703f41',3)
   for(let j=0;j<13;j++)box(j*29.4,b-10,29.6,32,j%2?'#fa8870':'#ffe2a1',7)
   for(const u of [56,258,326]){
-   line(u,b+23,u,b+38,'#cb9371',2)
-   g.save();g.translate(u,b+38);g.rotate(Math.sin(t*2+u)*.14)
+   line(u,b+23,u,b+28,'#cb9371',2)
+   g.save();g.translate(u,b+28);g.rotate(Math.sin(t*2+u)*.14)
    for(let d=0;d<3;d++){
     g.beginPath();g.arc(-11+d*6,1+d*3,14,.1,1.92);g.strokeStyle='#f9bf46';g.lineWidth=6;g.stroke()
    }
@@ -185,11 +318,16 @@ function drawVenue(i,a,b,k){
   oval(u,317,26,6,'#ffdf94');oval(u,313,17,9,'#ffd280')
   for(const d of [-1,1])oval(u+d*6,332,2,3,ink)
   line(u+15,351,u+35,332+5*Math.sin(t*4),'#eda981',8)
-  box(0,380,383,49,'#b86342',5)
+  // Keep the display above Ponor and the playable gold ring.
+  box(0,365,383,64,'#b86342',5)
   for(let j=0;j<6;j++){
-   for(let h=0;h<5;h++)oval(15+62*j+h*9,380-h%2*5,7,8,['#ef9360','#d5d168','#ffd772'][j%3])
-   box(5+62*j,383,60,32,'#e7a063',4);box(10+62*j,395,49,6,'#af5943',3)
+   box(3+63*j,370,62,47,'#df8753',4)
+   box(8+63*j,384,52,5,'#ba6040',3)
   }
+  box(0,363,383,10,'#ffc47b',4)
+  const {bag,basket}=bananaChipArt()
+  for(const left of [17,67])g.drawImage(bag,left,309,44,56)
+  g.drawImage(basket,209,301,146,66)
  }else if(i===1){
   box(0,192,383,235,'#533962',16);box(6,198,371,222,'#322e58',12)
   const phase=quietMotion?0:(track.paused?t:track.currentTime)*Math.PI*4

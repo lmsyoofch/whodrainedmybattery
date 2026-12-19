@@ -98,7 +98,8 @@ dialog .close{font:24px/1 system-ui;padding:4px;width:35px;height:35px;backgroun
 #join .actions{gap:7px}#join .actions button{padding:11px 6px;flex:1}
 #guest{background:#294865;color:#fff6ec}
 #board[open]{display:flex;flex-direction:column;gap:5px}
-#board .row h2{margin:0}
+#board .row h2{margin:0;line-height:1.2;font-size:clamp(18px,5.8vw,23px);text-wrap:balance}
+html:lang(th) #boardTitle{font-size:clamp(16px,4.9vw,20px)}
 #board #scope{margin:0 0 4px;color:#b5dedf}
 #results{overflow:auto;min-height:60px;border-radius:10px;background:#112441}
 table{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.2;font-size:15px;font-variant-numeric:tabular-nums}
@@ -113,7 +114,6 @@ tr.mine{background:#255569}#empty{text-align:center;padding:14px 4px}
 #board #feedback{margin:4px 0}
 #endScore{margin:4px 0 7px;font-weight:750;font-size:13px;color:#ffd1dc}
 @media(max-height:490px){#join{padding:9px 12px}#join h2{margin:0}#nickname{margin:5px 0 7px}}
-#again{background:#294865;color:#fff6ec}
 #panel .row{justify-content:flex-start;flex-wrap:wrap}
 @container(max-width:330px){
  #panel .row button{padding:9px 12px}
@@ -306,6 +306,12 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
   main:not(.playing) footer{margin-top:5px}
  }
 }
+#pad[data-kind="duet"] #jump{background:#a1e8db}
+#pad[data-kind="duet"] #send{background:#ffc1d4}
+#pad[data-kind="archery"] #jump:active{background:#a1e8db}
+#pad .word{font-size:22px}
+#pad .word:disabled{background:#354d66;color:#becdda}
+#pad[data-kind="rally"] .dir.on{background:#a1e8db}
 </style>
 <main>
 <header><strong id="brand">PONOR’S ARCADE</strong><div id="line" role="status" hidden><span class="caller"></span><span id="lineText">Bint · On call</span><i></i><i></i><i></i><i></i></div><button type="button" id="language" aria-label="Language" aria-controls="languages" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span>EN</span></button><button id="audio">♫ Play sound</button></header>
@@ -313,11 +319,11 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 <div id="status" role="status" hidden></div><section><canvas width="900" height="1080" aria-label="Walk towards the fanmeet. Use arrows to move, Space to jump and M to send Monkey ahead."></canvas>
 <div id="ring" aria-label="Incoming call from Bint"><span class="caller"></span><span>Bint<small>Calling…</small></span></div>
 <article id="panel"><div id="photo"></div><small id="label">PONOR · 8 AM</small><span id="low">20%</span><h2 id="title">Already at 20%?!</h2><p id="copy">I swear I just charged my phone! Bint’s calling. Monkey, can you plug in my power bank? Okay, okay… banana chips first.</p>
-<div id="endScore" role="status" hidden></div><div class="row"><button id="go">Answer Bint</button><button id="again" hidden>Replay</button></div></article>
+<div id="endScore" role="status" hidden></div><div class="row"><button id="go">Answer Bint</button></div></article>
 </section>
 <p id="tip" aria-live="polite">Stay on the line until you join Bint and Thongs at the fanmeet.</p>
 <button id="souvenir" type="button" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6H7L9 3H15L17 6H20Q22 6 22 8V18Q22 20 20 20H4Q2 20 2 18V8Q2 6 4 6Z"/><circle cx="12" cy="13" r="4"/></svg>Reunion photo</button>
-<nav id="pad" hidden><button class="dir" id="left" aria-label="Walk left">←</button><button class="dir" id="right" aria-label="Walk right">→</button><button id="jump">Jump</button><button id="send">Monkey</button></nav>
+<nav id="pad" hidden><button class="dir" id="left" aria-label="Walk left">←</button><button class="dir" id="right" aria-label="Walk right">→</button><button id="jump">Jump</button><button id="send">Monkey</button><button hidden class="word"></button><button hidden class="word"></button><button hidden class="word"></button></nav>
 <footer>Made for PNB fandom · <a href="https://x.com/hcfoo" target="_blank" rel="noopener">@hcfoo on X</a></footer>
 </main>
 <dialog id="keepsake" aria-labelledby="printTitle">
@@ -336,7 +342,7 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 <p id="joinHint"></p><input id="nickname" type="text" aria-label="Nickname" maxlength="16" placeholder="Nickname" autocomplete="off" autocapitalize="off" required>
 <div class="row actions"><button id="guest" type="button">Play as guest</button><button type="submit">Start game ›</button></div></form></dialog>
 <dialog id="board" aria-labelledby="boardTitle">
-<div class="row"><h2 id="boardTitle">Family Top 20</h2><button class="close" id="closeBoard" aria-label="Close">×</button></div>
+<div class="row"><h2 id="boardTitle">Ponor’s Karma Top 20</h2><button class="close" id="closeBoard" aria-label="Close">×</button></div>
 <p id="scope"></p><div id="results"><table><thead><tr><th>#</th><th>Player</th><th>Level</th><th>Karma</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Clear a level to get on the board.</p></div>
 <p id="feedback" role="status"></p>
 <div class="row"><small>Best Karma per nickname</small><button id="refresh">Refresh</button></div>
@@ -354,13 +360,13 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
  <div><span class="packIcon" aria-hidden="true">ϟ</span> Pick up green power banks <b>+25%</b></div>
  <div><span class="goldIcon" aria-hidden="true">♥</span> Gold hearts give Karma and a shield.</div>
 </div>
-<p class="callDrop">At 0%, the call drops. You’ll reconnect at your last checkpoint.</p>
+<p class="callDrop">The call uses 1% every two seconds. At 0%, retry this stop with a full battery.</p>
 <details><summary>Karma and Top 20</summary>
 <p>Enter a nickname and start at the market to rank. Guest runs and map shortcuts are for practice.</p>
 <dl class="points"><dt>Clear a level</dt><dd>+1,000 Karma</dd><dt>Collect a gold heart</dt><dd>+50 Karma</dd><dt>Keep its shield</dt><dd>+25 Karma</dd><dt>Finish the duet</dt><dd>+1 per 1% charge</dd></dl>
 <p>Each heart adds 75 Karma straight away. If a shield blocks a hit, you lose its 25 Karma bonus but keep your battery charge.</p>
 <p>Finish the duet to save a reunion photo, even as a guest.</p></details>
-<details><summary>Keyboard controls</summary><p>Use ← and → to walk. Press Space to jump or sing. Press M to send Monkey.</p></details>
+<details><summary>Keyboard controls</summary><p>Use ← and → to walk or move the paddle. Space jumps or sings. M sends Monkey. Use 1, 2 and 3 for words. Hold Space to aim and release to shoot. In the duet, use Space for Ponor and M for Bint.</p></details>
 </dialog>
 <dialog id="atlas" aria-labelledby="mapTitle">
 <div class="row sheetHead"><h2 id="mapTitle">Road to the fanmeet</h2><button class="close" aria-label="Close map">×</button></div>
@@ -376,11 +382,12 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 <label id="cropTools" hidden>Zoom <input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label>
 <div class="row actions"><button id="original" class="light">Use original</button><button id="applyFace">Use this face</button></div></dialog>
 <audio id="track" preload="auto" loop playsinline src="duet.mp3"></audio>
-<script src="language.js?v=1.0"></script>
-<script src="cast.js?v=1.0"></script>
-<script src="controls.js?v=1.0"></script>
-<script src="scores.js?v=1.0"></script>
-<script src="journey.js?v=1.0"></script>
-<script src="road.js?v=1.0"></script>
-<script src="photo.js?v=1.0"></script>
+<script src="language.js?v=1.0-variety"></script>
+<script src="cast.js?v=1.0-journey"></script>
+<script src="controls.js?v=1.0-journey"></script>
+<script src="scores.js?v=1.0-variety"></script>
+<script src="journey.js?v=1.0-variety"></script>
+<script src="activities.js?v=1.0-variety"></script>
+<script src="road.js?v=1.0-variety"></script>
+<script src="photo.js?v=1.0-journey"></script>
 </html>
