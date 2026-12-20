@@ -209,7 +209,8 @@ function sky(){
  for(let i=0;i<9;i++){const x=i*75-distance*.65%75;line(x,482,x-30,540,'#386066',2)}
 }
 
-function swing(){ for(const side of [0,450]){
+const stillHome=matchMedia("(prefers-reduced-motion: reduce)").matches
+function swing(scale){ for(const side of [0,450]){
   g.save();g.translate(side,0);g.scale(side?-1:1,1)
   for(let i=0;i<7;i++){
    g.save();g.rotate(.12+i*.24)
@@ -218,9 +219,9 @@ function swing(){ for(const side of [0,450]){
   }
   g.restore()
  }
- const swing=.64*Math.sin(time*1.65)
+ const swing=stillHome?0:.4*Math.sin(time*1.65)
  g.save()
- g.translate(218,-8)
+ g.translate(233-29*scale,0);g.scale(scale,scale);g.translate(0,-8)
  g.rotate(-swing)
  line(0,0,0,119,'#713d28',8)
  line(-1,0,-1,119,'#edc286',4)
@@ -232,7 +233,7 @@ function swing(){ for(const side of [0,450]){
  oval(0,0,9,9,'#ffca85')
  monkey(44,66,1.65)
  // The cable hangs from the power bank Monkey carries.
- g.save();g.translate(90,110);g.rotate(.16+.25*Math.sin(2.2*time))
+ g.save();g.translate(90,110);g.rotate(.16+.25*Math.sin(stillHome?0:2.2*time))
  g.strokeStyle='#412d48';g.lineWidth=4;g.beginPath();g.moveTo(21,1)
  g.bezierCurveTo(48,22,42,-24,58,-8);g.stroke()
  box(53,-12,10,11,ink,2);box(56,-15,5,5,cream,1)

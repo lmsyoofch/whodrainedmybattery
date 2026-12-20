@@ -268,33 +268,6 @@ footer a{color:#a9efdf;text-underline-offset:2px;white-space:nowrap}
  #route button{padding-inline:4px;gap:4px}
  #route span{flex-basis:18px}
 }
-/* Opening screen: keep the header, story and instructions clear of their edges. */
-main:not(.playing){
- width:min(100%,505px,max(315px,calc(var(--usable)*.83 - 159px)));
- padding-inline:clamp(12px,3.55vw,16px)
-}
-main:not(.playing) header{padding-bottom:5px;border-bottom:1px solid #a9e8dc55}
-main:not(.playing) .top{margin:0 0 9px}
-main:not(.playing) .top h1{
- margin:0;
- padding-block:clamp(8px,calc(var(--usable)*.04 - 15px),13px) clamp(9px,calc(var(--usable)*.04 - 14px),14px)
-}
-html:lang(en) main:not(.playing) .top h1{letter-spacing:-.015em}
-@media(max-height:610px){
- main:not(.playing) .top h1{padding-block:8px 9px}
-}
-main:not(.playing) #panel:not(.ending){
- inset-inline:3.5%;
- padding:clamp(13px,4cqi,18px) clamp(15px,4.8cqi,21px)
-}
-main:not(.playing) #tip{margin:9px 4px 0}
-main:not(.playing) footer{margin-top:7px}
-html:not(:lang(en)) main:not(.playing) .top h1{margin:0}
-html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(--usable)*.83 - 168px)))}
-@container(max-width:330px){
- main:not(.playing) #panel:not(.ending){padding:12px 14px}
-}
-#brand::after{display:block;content:'v1.0';font-size:12px;color:#dae4f0;letter-spacing:.4px;font-weight:500}
 #souvenir{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px auto 6px;padding:11px 22px;min-height:45px;border:0;background:#ffc1d4;color:#132942;font-size:16px}
 #keepsake{padding:13px 15px;text-align:center}
 #keepsake h2{margin:0;text-align:left}
@@ -309,12 +282,7 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
  main>*{flex-shrink:0}
  main.playing{justify-content:center}
  main.playing #tip{margin-block:clamp(5px,calc((var(--usable) - 120cqi - 232px)/5),24px)}
- @media(max-height:585px){
-  main:not(.playing){width:min(100%,305px)}
-  main:not(.playing) .top{margin-bottom:6px}
-  main:not(.playing) #tip{margin-top:6px}
-  main:not(.playing) footer{margin-top:5px}
- }
+
 }
 #pad[data-kind="duet"] #jump{background:#a1e8db}
 #pad[data-kind="duet"] #send{background:#ffc1d4}
@@ -327,16 +295,93 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 #retake h2{margin:8px 0;font-size:clamp(24px,7vw,30px);line-height:1.18}
 #retake p{font-size:16px;line-height:1.45;text-wrap:pretty;margin:10px 0 17px}
 #retake button{width:100%;min-height:46px;font-size:16px}
+/* The opening screen has one main action. Keep the game controls above the playfield during a run. */
+#brand::after{content:'v1.0';font-size:11px;letter-spacing:0;color:#becfdf;font-weight:500;margin-left:7px}
+.playing .mast,.playing #panel time,main:not(.playing) #tip{display:none}
+.top svg{display:none}
+main:not(.playing){
+ display:flex;flex-direction:column;justify-content:center;
+ width:min(100%,480px);padding:clamp(4px,1.2dvh,12px) clamp(13px,4vw,18px) 9px;
+ min-height:min(var(--usable),calc(78vw + 425px),820px);margin:auto
+}
+body{display:grid;align-items:center;grid-template-columns:minmax(0,1fr);background-image:radial-gradient(ellipse at 50% 25%,#223e61,transparent 70%)}
+main:not(.playing) header{gap:4px}
+main:not(.playing) #brand{font-size:clamp(11px,3.4cqi,14px);letter-spacing:1.2px}
+main:not(.playing) header :is(#audio,#language){
+ min-height:40px;border:0;background:transparent;font-size:clamp(13px,3.7cqi,15px);padding:4px 6px;color:#d8e8f3;font-weight:550
+}
+main:not(.playing) header #audio{padding-right:1px}
+main:not(.playing) #audio[aria-pressed=true]{color:#9df1db}
+.mast{text-align:center;padding:clamp(5px,1.6dvh,16px) 0 clamp(14px,2.8dvh,25px)}
+.mast h1{font-size:min(7cqi,31px);white-space:nowrap;letter-spacing:-.02em;margin:0;line-height:1.18}
+#goal{color:#d5e6f1;margin:6px 0 0;font-size:clamp(14px,4.15cqi,17px);line-height:1.4;text-wrap:balance}
+main:not(.playing) section{
+ flex:1 0 auto;display:flex;flex-direction:column;border:1px solid #91bcce88;
+ background:#1a3353;box-shadow:0 10px 24px #05132645;border-radius:22px
+}
+main:not(.playing) #scene{flex:1 0 auto;position:relative;min-height:42cqi;overflow:hidden;background:#92d9cf}
+main:not(.playing) canvas{position:absolute;top:0}
+main:not(.playing) #ring{left:4.5%;top:11%;border:0;padding:4px 11px 4px 4px;font-size:14px;line-height:1.15;gap:7px}
+main:not(.playing) #ring small{font-size:12px;font-weight:500}
+main:not(.playing) #ring .caller{width:31px}
+main:not(.playing) #panel:not(.ending){
+ display:grid;grid-template-columns:auto auto 1fr auto;gap:0 9px;align-items:center;
+ position:static;background:transparent;border:0;box-shadow:none;max-height:none;overflow:visible;
+ padding:clamp(14px,4.8cqi,22px)
+}
+main:not(.playing) #photo{width:clamp(34px,10cqi,44px);border:2px solid #ffc1d4;float:none;margin:0}
+#panel:not(.ending) #title{display:none}
+#panel:not(.ending) #label{font:700 clamp(16px,4.5cqi,19px)/1.3 system-ui;color:#fff6ec;letter-spacing:0}
+#panel time{color:#bcd2e0;font-size:13px}
+#low{margin:0 3px 0 0;font-size:13px;padding:1px 5px 1px 9px}
+main:not(.playing) #panel #copy{
+ grid-column:1/-1;font-size:clamp(15px,4.38cqi,17px);line-height:1.47;color:#f5f6fa;
+ margin:clamp(8px,1.45dvh,15px) 0 clamp(13px,2.6dvh,22px);text-wrap:pretty
+}
+main:not(.playing) #panel .row{grid-column:1/-1}
+main:not(.playing) #panel #go{width:100%;min-height:48px;justify-content:center;padding:10px;font-size:17px;font-weight:700;border-radius:14px}
+main:not(.playing) .top{order:2;margin:clamp(10px,2dvh,18px) 0 0}
+main:not(.playing) .top .row{grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:0}
+main:not(.playing) .top .row :is(#meme,#help,#map,#scores){
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;
+ color:#eef5fc;background:transparent;border-radius:12px;font-weight:550;font-size:clamp(13px,3.8cqi,15px);min-height:56px;padding:4px 0
+}
+main:not(.playing) .top .row :is(#meme,#help,#map,#scores):active{background:#2d4965}
+main:not(.playing) .top svg{display:block;color:#9ee7d9}
+main:not(.playing) .top #scores span{font-size:20px;line-height:22px}
+main:not(.playing) footer{order:3;font-size:clamp(12px,3.5cqi,14px);margin:clamp(9px,2.1dvh,19px) 0 1px;color:#aac2d4;font-weight:400}
+main:not(.playing) footer a{text-decoration:none;color:#a9e8dc}
+@container(max-width:350px){
+ #brand::after{display:block;margin:1px 0 0}
+ main:not(.playing) #brand{letter-spacing:.6px}
+}
+@media(max-height:650px){
+ .mast{padding:4px 0 12px}
+ main:not(.playing) #panel:not(.ending){padding:12px 15px 15px}
+ main:not(.playing) #panel #copy{margin:7px 0 12px;line-height:1.37}
+ main:not(.playing) #panel #go{min-height:44px}
+ main:not(.playing) .top{margin-top:7px}
+ main:not(.playing) footer{margin-top:7px}
+}
+@media(max-height:570px){
+ main:not(.playing){padding-block:3px 5px}
+ main:not(.playing) #scene{min-height:38cqi}
+ main:not(.playing) #panel #copy{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){main:not(.playing) #ring .caller{animation:none}}
+
 </style>
 <main>
 <header><strong id="brand">PONOR’S ARCADE</strong><div id="line" role="status" hidden><span class="caller"></span><span id="lineText">Bint · On call</span><i></i><i></i><i></i><i></i></div><button type="button" id="language" aria-label="Language" aria-controls="languages" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span>EN</span></button><button id="audio">♫ Play sound</button></header>
-<div class="top"><h1>Who Drained My Battery?!</h1><div class="row"><button id="meme">Meme face</button><button id="help">Help</button><button id="map">Map</button><button id="scores"><span aria-hidden="true">🏆</span> Top 20</button></div></div>
-<div id="status" role="status" hidden></div><section><canvas width="900" height="1080" aria-label="Walk towards the fanmeet. Use arrows to move, Space to jump and M to send Monkey ahead."></canvas>
+<div class="mast"><h1>Who Drained My Battery?!</h1><p id="goal">Keep Bint on the line for all 10 stops.</p></div>
+<div class="top"><div class="row"><button id="meme"><svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24"><path d="M8 3H5q-2 0-2 2v3m13-5h3q2 0 2 2v3M3 16v3q0 2 2 2h3m13-5v3q0 2-2 2h-3M9 9v1m6-1v1M8 14q4 5 8 0"/></svg>Meme face</button><button id="help"><svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9 9a3 3 0 1 1 4.6 2.5Q12 12.4 12 14m0 3v.15"/></svg>Help</button><button id="map"><svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24"><path d="m2 5 7-2 6 2.5L22 3v16l-7 2-6-2.5L2 21zM9 3v15.5m6-13V21"/></svg>Map</button><button id="scores"><span aria-hidden="true">🏆</span> Top 20</button></div></div>
+<div id="status" role="status" hidden></div><section><div id="scene"><canvas width="900" height="1080" aria-label="Walk towards the fanmeet. Use arrows to move, Space to jump and M to send Monkey ahead."></canvas>
 <div id="ring" aria-label="Incoming call from Bint"><span class="caller"></span><span>Bint<small>Calling…</small></span></div>
-<article id="panel"><div id="photo"></div><small id="label">PONOR · 8 AM</small><span id="low">20%</span><h2 id="title">Already at 20%?!</h2><p id="copy">I swear I just charged my phone! Bint’s calling. Monkey, can you plug in my power bank? Okay, okay… banana chips first.</p>
+</div>
+<article id="panel"><div id="photo"></div><small id="label">Ponor</small><time datetime="08:00">8 AM</time><span id="low">20%</span><h2 id="title"></h2><p id="copy">I just charged my phone! Monkey, pass me the power bank. Fine… banana chips first.</p>
 <div id="endScore" role="status" hidden></div><div class="row"><button id="go">Answer Bint</button></div></article>
 </section>
-<p id="tip" aria-live="polite">Stay on the line until you join Bint and Thongs at the fanmeet.</p>
+<p id="tip" aria-live="polite"></p>
 <button id="souvenir" type="button" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6H7L9 3H15L17 6H20Q22 6 22 8V18Q22 20 20 20H4Q2 20 2 18V8Q2 6 4 6Z"/><circle cx="12" cy="13" r="4"/></svg>Reunion photo</button>
 <nav id="pad" hidden><button class="dir" id="left" aria-label="Walk left">←</button><button class="dir" id="right" aria-label="Walk right">→</button><button id="jump">Jump</button><button id="send">Monkey</button><button hidden class="word"></button><button hidden class="word"></button><button hidden class="word"></button></nav>
 <footer>Made for PNB fandom · <a href="https://x.com/hcfoo" target="_blank" rel="noopener">@hcfoo on X</a></footer>
@@ -408,12 +453,12 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 <label id="cropTools" hidden>Zoom <input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label>
 <div class="row actions"><button id="original" class="light">Use original</button><button id="applyFace">Use this face</button></div></dialog>
 <audio id="track" preload="auto" loop playsinline src="duet.mp3"></audio>
-<script src="language.js?v=1.0-per-game"></script>
-<script src="cast.js?v=1.0-journey"></script>
+<script src="language.js?v=1.0-home"></script>
+<script src="cast.js?v=1.0-home"></script>
 <script src="controls.js?v=1.0-journey"></script>
 <script src="scores.js?v=1.0-per-game"></script>
 <script src="journey.js?v=1.0-variety"></script>
 <script src="activities.js?v=1.0-variety"></script>
-<script src="road.js?v=1.0-nickname"></script>
+<script src="road.js?v=1.0-home"></script>
 <script src="photo.js?v=1.0-journey"></script>
 </html>

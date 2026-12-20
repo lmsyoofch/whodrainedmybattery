@@ -1033,15 +1033,15 @@ function topBar(){
 let swingScale=.91
 function fitSwing(){
  if(mode==='home' && screen.clientWidth)
-   swingScale=clamp(($('panel').offsetTop-10)*450/screen.clientWidth/253,.48,.91)
+   swingScale=clamp(($('scene').clientHeight-8)*450/screen.clientWidth/257,.42,1.05)
 }
 if(typeof ResizeObserver!=='undefined'){
  const observer=new ResizeObserver(fitSwing)
- observer.observe($('panel'))
+ observer.observe($('scene'))
  observer.observe(screen)
 }
 function renderRoad(){
- if(mode==='home'){sky();g.save();g.translate(225-228*swingScale,0);g.scale(swingScale,swingScale);swing();g.restore();return}
+ if(mode==='home'){sky();swing(swingScale);return}
  if(mode==='end'||mode==='duet'){concert(mode==='end');return}
  const cam=clamp(x-147,0,W*10-450)
  tileRoad(cam)
