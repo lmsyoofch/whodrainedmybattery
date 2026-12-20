@@ -5,22 +5,71 @@ const family=(()=>{
  const prefix='ponor-20-v1:'
  const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(prefix+k))??d}catch{return d}}
  const write=(k,v)=>{try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}catch{return false}}
- const state={player:'',ask,checkpoint}
+ const state={player:'',ask,checkpoint,practice}
  let recent=read('name',''), device=read('device',[]), pending=shared?read('pending',[]):[]
+ let sessionOnly=false, rejected=null
  let busy=false, offline=false, scope='', rows=[], result=null
  const points=r=>r.level*1000+r.hearts*50+r.shields*25+r.battery
+ // Local run history is separate from the best-score list and retry queue.
+ let currentRun=null, showingHistory=false, temporary=false
+ const loadRuns=()=>{
+  const list=read('runs',[])
+  return Array.isArray(list)?list.filter(r=>r&&typeof r.player==='string'&&Number.isFinite(r.started)&&Number.isInteger(r.level)&&Number.isInteger(r.score)).slice(0,20):[]
+ }
+ let runs=loadRuns()
+ function recordRun(){
+  if(!currentRun)return
+  if(!temporary)runs=loadRuns()
+  runs=[currentRun,...runs.filter(r=>r.id!==currentRun.id)]
+    .sort((a,b)=>b.started-a.started).slice(0,20)
+  temporary=!write('runs',runs)
+ }
+ function renderHistory(){
+  const list=$('recentList')
+  list.replaceChildren()
+  if(!temporary)runs=loadRuns()
+  const date=new Intl.DateTimeFormat(document.documentElement.lang,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})
+  for(const run of runs){
+   const li=document.createElement('li')
+   const player=document.createElement('b'),amount=document.createElement('span')
+   const when=document.createElement('time'),level=document.createElement('small')
+   player.textContent=run.player
+   amount.textContent=run.score.toLocaleString('en-GB')+' '+tr('Karma')
+   when.textContent=date.format(run.started)
+   level.textContent=run.level?tr(['Cleared {0}/10',run.level]):tr('Level 1 started')
+   li.append(player,amount,when,level)
+   list.append(li)
+  }
+  $('recentHint').textContent=tr(!runs.length?'Start a game with a nickname to see it here.':temporary?'Recent games are only available in this session.':'Scores update when you clear a level.')
+ }
+ $('historyToggle').onclick=()=>{
+  showingHistory=!showingHistory
+  draw()
+  $(showingHistory?'recentList':'results').scrollTop=0
+ }
  function ask(){
   resetInput()
   $('nickname').value=recent
-  $('joinHint').textContent=tr(shared?'Use a unique nickname. Anyone with game access can see it on the Top 20.':'Enter a nickname for the Top 20 on this device.')
+  $('joinHint').textContent=tr(shared?'Your nickname will be public. Reach Level 2 to post your first score.':'Choose a nickname. Reach Level 2 to save your first score on this device.')
   $('join').showModal()
  }
- function start(name){
-  state.player=name
-  if(name){recent=name;write('name',name)}
-  $('join').close()
+ function practice(){
+  currentRun=null
+  state.player=''
   result=null
+  rejected=null
   $('endScore').hidden=true
+ }
+ function start(name){
+  practice()
+  state.player=name
+  if(name){
+   recent=name;write('name',name)
+   const started=Date.now()
+   currentRun={id:started+'-'+Math.random().toString(36).slice(2),started,player:name,level:0,score:0}
+   recordRun()
+  }
+  $('join').close()
   spawn(0)
  }
  $('nickname').oninput=()=>$('nickname').setCustomValidity('')
@@ -38,6 +87,8 @@ const family=(()=>{
  $('closeBoard').onclick=()=>$('board').close()
  $('scores').onclick=()=>{
   resetInput()
+  showingHistory=false
+  draw()
   $('board').showModal()
   $('results').scrollTop=0
   refresh()
@@ -48,20 +99,44 @@ const family=(()=>{
   tbody.replaceChildren()
   rows.slice(0,20).forEach(({player,score},i)=>{
    const row=tbody.insertRow()
-   if(player===(state.player||recent))row.className='mine'
+   if(player===state.player)row.className='mine'
    for(const value of [i+1,player,Math.floor(score/1000),score.toLocaleString('en-GB')]){
     const cell=row.insertCell()
     cell.textContent=value
     cell.title=String(value)
    }
   })
-  $('scope').textContent=tr(scope)
-  $('empty').hidden=rows.length>0||busy||offline
-  $('feedback').textContent=busy?tr('Updating…'):offline?tr(pending.length?'Score pending. Tap Refresh to retry.':'Shared scores unavailable. Tap Refresh to retry.'):result?.player?result.player+' · '+points(result).toLocaleString('en-GB')+' '+tr('Karma'):''
+  $('board').classList.toggle('history',showingHistory)
+  $('historyToggle').setAttribute('aria-expanded',String(showingHistory))
+  $('historyToggle').textContent=tr(showingHistory?'Back to Top 20':'Recent games')
+  $('scope').textContent=tr(showingHistory?'Last 20 games on this device':scope)
+  if(showingHistory)renderHistory()
+  const name=state.player
+  const waiting=name&&pending.some(r=>r.player===name)
+  const best=name&&rows.find(r=>r.player===name)
+  const score=result?points(result):0
+  const rank=result&&name?rows.findIndex(r=>r.player===name&&r.score===score):-1
+  const refused=rejected&&rejected===result
+  // The run is visible immediately, separately from confirmed leaderboard rows.
+  $('runInfo').hidden=mode==='home'
+  $('runName').textContent=name?tr('Playing as')+' '+name:tr('Practice only')
+  let note
+  if(!name)note=tr('To rank, start at the market with a nickname.')
+  else if(!result)note=tr('Collect all five bags and walk right into Karaoke Club to post your first score.')
+  else{
+   const status=refused?(result.level===10?'Score not accepted.':'Score not accepted. Finish the next level to try again.'):
+     waiting?(busy?'Saving…':'Score pending. Tap Refresh to retry.'):
+     rank>=0?(sessionOnly?'Saved for this session only.':'Score saved'):
+     best&&best.score>score?'Your higher score stays on the board.':'Outside Top 20'
+   note=score.toLocaleString('en-GB')+' '+tr('Karma')+' · '+tr(status)
+  }
+  $('runNote').textContent=note
+  $('empty').hidden=rows.length>0||busy||offline||mode!=='home'
+  $('feedback').textContent=busy?tr('Updating…'):offline&&!waiting?tr('Shared scores unavailable. Tap Refresh to retry.'):
+   pending.length&&!waiting?tr('Score pending. Tap Refresh to retry.'):''
   $('refresh').disabled=busy
   if(!result||result.level!==10)return
-  const rank=rows.findIndex(r=>r.player===result.player&&r.score===points(result))
-  let status=!result.player?'Unranked':busy?'Saving…':offline?'Pending':rank>=0?'#'+(rank+1)+' · '+tr(shared?'Ponor’s Arcade':'Device'):rows.some(r=>r.player===result.player)?'Best kept':'Outside Top 20'
+  let status=!name?'Unranked':refused?'Score not accepted.':waiting?(busy?'Saving…':'Pending'):rank>=0?'#'+(rank+1)+' · '+tr(shared?'Ponor’s Arcade':'Device'):best?'Best kept':'Outside Top 20'
   $('endScore').replaceChildren(points(result).toLocaleString('en-GB')+' '+tr('Karma'),document.createElement('br'),tr(status))
   $('endScore').hidden=false
  }
@@ -69,6 +144,11 @@ const family=(()=>{
   const player=state.player
   result={player,level,hearts,shields,battery}
   if(!player){draw();return}
+  if(currentRun){
+   currentRun.level=level
+   currentRun.score=points(result)
+   recordRun()
+  }
   if(!shared){
    const old=device.find(r=>r.player===player)
    if(!old||old.score<points(result)){
@@ -76,7 +156,7 @@ const family=(()=>{
     device.push({player,score:points(result)})
     device.sort((a,b)=>b.score-a.score)
     device=device.slice(0,20)
-    write('device',device)
+    sessionOnly=!write('device',device)
    }
   }else{
    const old=pending.find(r=>r.player===player)
@@ -93,17 +173,25 @@ const family=(()=>{
   if(busy)return
   busy=true;offline=false;scope='Shared leaderboard';draw()
   try{
+   // Post the current nickname first. An invalid legacy checkpoint must
+   // never prevent scores for the next nickname from being submitted.
+   let loaded=false
    do{
-    const item=pending[0]
+    const item=pending.find(r=>r.player===state.player)||pending[0]
     const res=await fetch('/api/leaderboard',{
      method:item?'POST':'GET',cache:'no-store',signal:AbortSignal.timeout(9000),
      ...(item?{headers:{'Content-Type':'application/json'},body:JSON.stringify(item),keepalive:true}:{})
     })
     const json=await res.json()
-    if(!res.ok||!Array.isArray(json.rows))throw Error(json.error||'offline')
-    rows=json.rows
+    if(item&&res.status===400&&json.error==='Invalid checkpoint'){
+     if(item===result)rejected=item
+    }else{
+     if(!res.ok||!Array.isArray(json.rows))throw Error(json.error||'offline')
+     rows=json.rows
+     loaded=true
+    }
     if(item){pending=pending.filter(r=>r!==item);write('pending',pending)}
-   }while(pending.length)
+   }while(pending.length||!loaded)
   }catch(e){
    offline=true;scope=e.message==='setup'?'Connect Upstash in Vercel to share scores.':'Cannot reach the shared board.'
   }finally{busy=false;draw()}

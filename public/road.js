@@ -1145,7 +1145,15 @@ $('map').onclick=()=>{
   n.textContent=i+1
   b.append(n,document.createTextNode(tr(name)))
   if(i===current){b.className='here';b.setAttribute('aria-current','step')}
-  b.onclick=()=>{$('atlas').close();if(!i)return family.ask();family.player='';spawn(i);notice(['Practice · {0}',places[i][3]],3)}
+  b.onclick=()=>{
+   if(i && family.player && mode!=='end'){
+    if(i===index){$('atlas').close();return}
+    if(!window.confirm(tr('Switch to practice? This ends your ranked run. Your previous scores will stay on the board.')))return
+   }
+   $('atlas').close()
+   if(!i)return family.ask()
+   family.practice();spawn(i);notice(['Practice · {0}',places[i][3]],3)
+  }
   $('route').append(b)
  })
  putText($('pin'),mode==='home'?'Your journey':['{0} · {1}',places[index][0],clock()])

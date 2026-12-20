@@ -4,7 +4,15 @@
 
 ## Starting a new run
 
-Opening or refreshing the page brings back Bint’s call at 8 am. Tap Answer Bint to start Level 1 at the Banana Chip Market with 20% battery. Map keeps unlocked levels available for practice. Refresh inside the Top 20 only updates the leaderboard.
+Opening or refreshing the page brings back Bint’s call at 8 am. Tap Answer Bint to start Level 1 at the Banana Chip Market with 20% battery. Map keeps unlocked levels available for practice. Refresh inside the Top 20 only updates the leaderboard. Tap Top 20 after entering a nickname to check who is playing. Collect all five bags and walk right into Karaoke Club to submit the first score. Until that crossing the nickname appears privately above the rankings. A map shortcut to a different unlocked level ends a ranked run after confirmation.
+
+## Gold hearts, shields and Karma
+
+Jump or double jump to touch the gold heart in the purple circle. There is one per level. The heart gives you 50 Karma and a shield worth another 25. The shield blocks one hit automatically. You keep the 50 Karma when the shield is used. Unused shields carry over to the next level.
+
+## Recent games
+
+Open Top 20 and tap Recent games to see the last 20 named starts in this browser, including repeat nicknames and games that have not cleared the market. Each entry updates at level crossings and after the final duet. The time shown is when the run started. This history is local and separate from the shared best score per nickname. Clearing site data removes the local list. Guest games and map practice do not create entries.
 
 ## The extended journey
 
@@ -33,7 +41,7 @@ The game starts in English. Tap the language button beside sound to choose Engli
 
 This package includes the repaired Top 20 API. For an existing Ponor project, unzip the archive and update the files in the same folders on GitHub. Keep public/ and api/ side by side at the top of the repository. Keep your existing Vercel project and Ponor Upstash settings. You do not need to reset the database. Scores stay in Upstash and credentials stay in Vercel.
 
-If you already have the previous complete v1.0 release with the repaired leaderboard, update public/index.html, public/journey.js, public/road.js, public/language.js and the new public/activities.js together in a single commit. The leaderboard API, score calculation and Redis key are unchanged.
+If you already have the previous complete v1.0 release with the repaired leaderboard, update public/index.html, public/scores.js, public/journey.js, public/road.js, public/language.js and the new public/activities.js together in a single commit. The leaderboard API, score calculation and Redis key are unchanged.
 
 ## Top 20 setup on Vercel
 
