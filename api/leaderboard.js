@@ -45,15 +45,21 @@ module.exports = async function leaderboard(req, res) {
   const commands = []
   if (req.method === 'POST') {
     if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return res.status(415).end()
-    const {player,level,hearts,shields,battery} = req.body || {}
-    if (typeof player !== 'string' || !player.trim() || player.length>16 ||
+    const {player,runId,level,hearts,shields,battery} = req.body || {}
+    const legacy = runId === undefined
+    if ((!legacy && (typeof runId !== 'string' || !/^[0-9a-f]{32}$/.test(runId))) ||
+        typeof player !== 'string' || !player.trim() || [...player].length>16 ||
+        !/[^\s\u200b-\u200f\ufeff]/u.test(player) ||
         /[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/u.test(player) ||
         ![level,hearts,shields,battery].every(Number.isInteger) ||
-        level<1 || level>10 || hearts<0 || hearts>level || shields<0 || shields>hearts ||
+        level<(legacy?1:0) || level>10 || hearts<0 || hearts>level || shields<0 || shields>hearts ||
         battery<0 || battery>100 || (level<10 && battery!==0)) return res.status(400).json({error:'Invalid checkpoint'})
     const score = level*1000 + hearts*50 + shields*25 + battery
-    // GT keeps the best checkpoint even if the network delivers them out of order.
-    commands.push(['ZADD',key,'GT',score,'name:'+player.trim().normalize('NFC')],
+    // Keep older name-only scores readable. A new game never overwrites one.
+    const name = player.trim().normalize('NFC')
+    const member = legacy ? 'name:'+name : 'run:'+runId+':'+name
+    // Duplicate requests and delayed lower checkpoints update the same game.
+    commands.push(['ZADD',key,'GT',score,member],
                   ['ZREMRANGEBYRANK',key,0,-21])
   }
   commands.push(['ZREVRANGE',key,0,19,'WITHSCORES'])
@@ -75,10 +81,16 @@ module.exports = async function leaderboard(req, res) {
     if (!Array.isArray(entries)) return fail('response')
     const raw = entries.flat(), rows = []
     for (let i=0; i<raw.length; i+=2) {
-      if (typeof raw[i]!=='string' || !raw[i].startsWith('name:') || !Number.isInteger(Number(raw[i+1]))) return fail('response')
-      rows.push({player:raw[i].slice(5),score:Number(raw[i+1])})
+      const member = raw[i], score = Number(raw[i+1])
+      if (typeof member!=='string' || !Number.isInteger(score)) return fail('response')
+      if (member.startsWith('name:')) rows.push({player:member.slice(5),score})
+      else {
+        const run = /^run:([0-9a-f]{32}):([\s\S]+)$/.exec(member)
+        if (!run) return fail('response')
+        rows.push({runId:run[1],player:run[2],score})
+      }
     }
-    return res.status(200).json({rows})
+    return res.status(200).json({rows,perGame:true})
   } catch(err) {
     if (err.name==='TimeoutError' || err.name==='AbortError') return fail('timeout')
     return fail(err.cause?.code==='ENOTFOUND' ? 'endpoint' : 'network')

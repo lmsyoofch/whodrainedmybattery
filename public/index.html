@@ -108,6 +108,7 @@ th,td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;
 th{position:sticky;top:0;background:#305071;color:#ffffff;font-size:14px}
 tr>:first-child{width:32px;text-align:center}tr>:nth-child(3){width:56px;text-align:center}
 tr>:last-child{width:79px;text-align:right;padding-right:9px}
+td:nth-child(2){white-space:normal;overflow-wrap:anywhere;unicode-bidi:isolate}
 td:last-child{color:#a9e8dc;font-weight:800}
 tr.mine{background:#255569}#empty{text-align:center;padding:14px 4px}
 #board .row button:not(.close){padding:8px 14px}
@@ -168,16 +169,6 @@ kbd{display:grid;place-items:center;flex:1;min-height:32px;background:#e9f1ff;co
 .rewards dt span{display:grid;place-items:center;width:24px;height:24px;color:#ffcf5d;font-size:18px;line-height:1}
 .rewards .goldIcon{background:#65355a;border-radius:50%}
 .rewards dd{margin:3px 0 0 32px}
-#board #historyToggle{border:1px solid #7298af;background:#21415e;color:#a9f0df;font-size:14px;padding:7px 12px}
-#board .boardHead{flex-wrap:wrap;row-gap:4px}
-#recentList{overflow:auto;min-height:64px;border-radius:10px;background:#112441;list-style:none;margin:0;padding:0}
-#recentList li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;border-bottom:1px solid #355271;padding:10px 12px;font-size:15px;align-items:center}
-#recentList b{overflow-wrap:anywhere}
-#recentList time,#recentList small{letter-spacing:0;font-size:13px;font-weight:500;color:#c6dce9}
-#recentList span,#recentList small{text-align:right}
-#recentList span{color:#a9e8dc;font-weight:700}
-#board.history #results,#board.history #runInfo,#board.history #feedback,#board.history .boardFoot,#board:not(.history) #recentList,#board:not(.history) #recentHint{display:none}
-#board #recentHint{color:#c6dce9;margin:4px 0;font-size:14px}
 .callDrop,#note{margin:0 0 10px;font-size:15px;color:#d0e5ef}
 details{border-top:1px solid #355271}
 summary{cursor:pointer;padding:10px 0;color:#a1e8db;font-weight:700}
@@ -363,15 +354,14 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 </dialog>
 <dialog id="join" aria-labelledby="joinTitle">
 <form id="registration"><div class="row"><h2 id="joinTitle">Who’s playing?</h2><button type="button" class="close" id="cancelName" aria-label="Close">×</button></div>
-<p id="joinHint"></p><input id="nickname" type="text" aria-label="Nickname" maxlength="16" placeholder="Nickname" autocomplete="off" autocapitalize="off" required>
+<p id="joinHint"></p><input id="nickname" type="text" aria-label="Nickname" maxlength="32" placeholder="Nickname" autocomplete="off" autocapitalize="off" required>
 <div class="row actions"><button id="guest" type="button">Play as guest</button><button type="submit">Start game ›</button></div></form></dialog>
 <dialog id="board" aria-labelledby="boardTitle">
 <div class="row"><h2 id="boardTitle"><span aria-hidden="true">🏆</span> Top 20</h2><button class="close" id="closeBoard" aria-label="Close">×</button></div>
-<div class="row boardHead"><p id="scope"></p><button id="historyToggle" type="button" aria-controls="recentList" aria-expanded="false">Recent games</button></div>
-<ol id="recentList"></ol><p id="recentHint"></p>
-<p id="runInfo" role="status" hidden><strong id="runName"></strong><span id="runNote"></span></p><div id="results"><table><thead><tr><th>#</th><th>Player</th><th>Level</th><th>Karma</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Clear a level to get on the board.</p></div>
+<p id="scope"></p>
+<p id="runInfo" role="status" hidden><strong id="runName"></strong><span id="runNote"></span></p><div id="results"><table><thead><tr><th>#</th><th>Player</th><th>Level</th><th>Karma</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Start a game with a nickname to join the Top 20.</p></div>
 <p id="feedback" role="status"></p>
-<div class="row boardFoot"><small>Best Karma per nickname</small><button id="refresh">Refresh</button></div>
+<div class="row"><small>One entry per game</small><button id="refresh">Refresh</button></div>
 </dialog>
 <dialog id="retake" aria-labelledby="retakeTitle" aria-describedby="retakeText">
 <small>Police Film Set</small>
@@ -399,9 +389,8 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 </div>
 <p class="callDrop">The call uses 1% every two seconds. At 0%, retry this stop with a full battery.</p>
 <details><summary>Karma and Top 20</summary>
-<p>Start at the market with a nickname. Collect five bags and walk right into Karaoke Club to post your first score. Only your best score can appear in the Top 20. Guest and practice games don’t count.</p>
+<p>Choose any nickname at the market. Each new game starts at 0 Karma and updates the same entry after each level. You can use the same name again. Only the 20 highest scores appear. Guest and practice games are unranked.</p>
 <dl class="points"><dt>Clear a level</dt><dd>+1,000 Karma</dd><dt>Collect a gold heart</dt><dd>+50 Karma</dd><dt>Keep its shield</dt><dd>+25 Karma</dd><dt>Finish the duet</dt><dd>+1 per 1% charge</dd></dl>
-<p>See your last 20 games with a nickname on this device under Top 20 › Recent games.</p>
 <p>Finish the duet to save a reunion photo, even as a guest.</p></details>
 <details><summary>Keyboard controls</summary><p>Use ← and → to walk or move the paddle. Space jumps or sings. M sends Monkey. Use 1, 2 and 3 for words. Hold Space to aim and release to shoot. In the duet, use Space for Ponor and M for Bint.</p></details>
 </dialog>
@@ -419,10 +408,10 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 <label id="cropTools" hidden>Zoom <input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label>
 <div class="row actions"><button id="original" class="light">Use original</button><button id="applyFace">Use this face</button></div></dialog>
 <audio id="track" preload="auto" loop playsinline src="duet.mp3"></audio>
-<script src="language.js?v=1.0-history"></script>
+<script src="language.js?v=1.0-per-game"></script>
 <script src="cast.js?v=1.0-journey"></script>
 <script src="controls.js?v=1.0-journey"></script>
-<script src="scores.js?v=1.0-history"></script>
+<script src="scores.js?v=1.0-per-game"></script>
 <script src="journey.js?v=1.0-variety"></script>
 <script src="activities.js?v=1.0-variety"></script>
 <script src="road.js?v=1.0-nickname"></script>

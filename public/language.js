@@ -99,11 +99,7 @@ const localeUI = (() => {
    ["Player", ["ผู้เล่น", "玩家"]],
    ["Level", ["ด่าน", "关卡"]],
    ["Karma", ["แต้มบุญ", "福气值"]],
-   ["Clear a level to get on the board.", ["ผ่านหนึ่งด่านเพื่อขึ้นอันดับ", "通过一关就能上榜。"]],
-   ["Best Karma per nickname", ["แต้มบุญสูงสุดของแต่ละชื่อ", "每个昵称保留最高福气值"]],
    ["Refresh", ["รีเฟรช", "刷新"]],
-   ["Use a unique nickname. Anyone with game access can see it on the Top 20.", ["ตั้งชื่อเล่นไม่ซ้ำใคร ทุกคนที่เข้าเกมได้จะเห็นชื่อบนตารางอันดับ", "请用独一无二的昵称。所有能进入游戏的人都可以在排行榜上看到它。"]],
-   ["Enter a nickname for the Top 20 on this device.", ["ใส่ชื่อเล่นเพื่อจัดอันดับในเครื่องนี้", "输入昵称，加入本机前 20 名排行榜。"]],
    ["Enter a nickname of up to 16 characters.", ["ใส่ชื่อเล่นไม่เกิน 16 ตัวอักษร", "请输入不超过 16 个字符的昵称。"]],
    ["Updating…", ["กำลังอัปเดต…", "更新中…"]],
    ["Score pending. Tap Refresh to retry.", ["รอบันทึกคะแนน แตะรีเฟรชเพื่อลองอีกครั้ง", "成绩待上传。点“刷新”重试。"]],
@@ -112,7 +108,6 @@ const localeUI = (() => {
    ["Saving…", ["กำลังบันทึก…", "保存中…"]],
    ["Pending", ["รอบันทึก", "待上传"]],
    ["Device", ["ในเครื่อง", "本机"]],
-   ["Best kept", ["ใช้สถิติเดิม", "保留最高分"]],
    ["Outside Top 20", ["ไม่ติด 20 อันดับ", "未进前 20 名"]],
    ["This device only", ["เฉพาะเครื่องนี้", "仅限本机"]],
    ["Shared leaderboard", ["ตารางอันดับรวม", "共享排行榜"]],
@@ -398,33 +393,25 @@ const localeUI = (() => {
  phrases.set("The call dropped at 0%. Monkey will recharge your phone so you can restart Level 7 with 100%.",["แบตเหลือ 0% สายเลยหลุด เจ้าจ๋อจะชาร์จให้เต็ม 100% แล้วเริ่มด่าน 7 ใหม่", "电量降到 0%，通话中断了。小猴会把手机充到 100%，让你重新开始第 7 关。"])
  phrases.set("Restart Level 7",["เริ่มด่าน 7 ใหม่", "重新开始第 7 关"])
  phrases.set("Run to the clapperboard!",["วิ่งไปหาสเลตเลย!", "快跑到场记板！"])
- phrases.set("Your nickname will be public. Reach Level 2 to post your first score.",["ชื่อเล่นจะแสดงให้ทุกคนเห็น เมื่อถึงด่าน 2 คะแนนแรกจะขึ้นบนกระดาน", "昵称会公开显示。进入第 2 关后会提交首次成绩。"])
- phrases.set("Choose a nickname. Reach Level 2 to save your first score on this device.",["เลือกชื่อเล่น เมื่อถึงด่าน 2 คะแนนแรกจะบันทึกในเครื่องนี้", "输入昵称。进入第 2 关后会在此设备上保存首次成绩。"])
  phrases.set("Playing as",["กำลังเล่นในชื่อ", "当前昵称"])
- phrases.set("Collect all five bags and walk right into Karaoke Club to post your first score.",["เก็บให้ครบ 5 ถุง แล้วเดินไปทางขวาเข้าร้านคาราโอเกะเพื่อบันทึกคะแนนแรก", "收集全部 5 袋香蕉片，向右走进卡拉 OK 俱乐部即可提交首次成绩。"])
  phrases.set("Practice only",["โหมดฝึกซ้อม", "练习模式"])
  phrases.set("To rank, start at the market with a nickname.",["หากต้องการเข้าร่วมจัดอันดับ ให้ใส่ชื่อเล่นแล้วเริ่มที่ตลาด", "想要上榜，请输入昵称并从市场开始。"])
  phrases.set("Switch to practice? This ends your ranked run. Your previous scores will stay on the board.",["เปลี่ยนเป็นโหมดฝึกซ้อมไหม? รอบจัดอันดับนี้จะสิ้นสุดลง คะแนนที่บันทึกไว้จะยังอยู่", "切换到练习模式吗？本次排名挑战将结束，已保存的成绩会保留。"])
  phrases.set("Score saved",["บันทึกคะแนนแล้ว", "成绩已保存"])
- phrases.set("Your higher score stays on the board.",["กระดานจะเก็บคะแนนสูงสุดไว้", "排行榜保留你的更高分。"])
  phrases.set("Score not accepted. Finish the next level to try again.",["ระบบไม่รับคะแนนนี้ ผ่านด่านถัดไปเพื่อลองอีกครั้ง", "成绩未获接受。完成下一关后会重试。"])
  phrases.set("Score not accepted.",["ระบบไม่รับคะแนนนี้", "成绩未获接受。"])
  phrases.set("Saved for this session only.",["บันทึกเฉพาะครั้งนี้เท่านั้น", "成绩仅在本次游戏中有效。"])
  phrases.set("Jump or double jump to touch the gold heart in the purple circle. There’s one in each level.",["กระโดดหรือกระโดดสองครั้งให้แตะหัวใจทองในวงกลมสีม่วง แต่ละด่านมีหนึ่งดวง", "跳跃或二段跳，碰到紫色圆圈里的金心。每关有一颗。"])
  phrases.set("Each heart gives you one shield. It automatically blocks one hit. Unused shields carry over to the next level.",["หัวใจแต่ละดวงให้โล่หนึ่งอัน โล่จะป้องกันการชนหนึ่งครั้งโดยอัตโนมัติ โล่ที่เหลือใช้ต่อในด่านถัดไปได้", "每颗金心送你一个护盾，自动抵挡一次碰撞。没用完的护盾可以带到下一关。"])
  phrases.set("Karma is your score. Each heart adds 50 Karma plus 25 for its shield. When the shield blocks a hit, you keep the 50 and lose the 25 bonus.",["แต้มบุญคือคะแนนของคุณ หัวใจแต่ละดวงให้ 50 แต้มและโบนัสจากโล่อีก 25 แต้ม เมื่อโล่ป้องกันการชน คุณจะเสียเฉพาะโบนัส 25 แต้ม", "福气值就是你的分数。每颗金心加 50 点，护盾额外加 25 点。护盾抵挡碰撞时只扣掉这 25 点奖励，保留原来的 50 点。"])
- phrases.set("Start at the market with a nickname. Collect five bags and walk right into Karaoke Club to post your first score. Only your best score can appear in the Top 20. Guest and practice games don’t count.",["ใส่ชื่อเล่นแล้วเริ่มที่ตลาด เก็บให้ครบ 5 ถุงแล้วเดินไปทางขวาเข้าร้านคาราโอเกะเพื่อส่งคะแนนแรก เฉพาะคะแนนสูงสุดของแต่ละชื่อเท่านั้นที่มีสิทธิ์ติด 20 อันดับแรก การเล่นแบบผู้เยี่ยมชมและโหมดฝึกซ้อมไม่นับคะแนน", "输入昵称，从市场出发。集齐 5 袋香蕉片后向右走进卡拉 OK，系统会提交首次成绩。每个昵称仅以最高分参与前 20 名排名。游客和练习模式不计入排名。"])
- phrases.set("Recent games",["เกมล่าสุด", "最近游戏"])
- phrases.set("See your last 20 games with a nickname on this device under Top 20 › Recent games.",["ดู 20 เกมล่าสุดที่เล่นด้วยชื่อเล่นในเครื่องนี้ได้ที่ ท็อป 20 › เกมล่าสุด", "在“前 20 名 › 最近游戏”中查看本设备上最近 20 局使用昵称的游戏。"])
  phrases.set("Good Karma",["แต้มบุญ", "福气值"])
  phrases.set("Gold heart",["หัวใจทอง", "金心"])
- phrases.set("Last 20 games on this device",["20 เกมล่าสุดในเครื่องนี้", "本设备最近 20 局"])
- phrases.set("Start a game with a nickname to see it here.",["เริ่มเกมด้วยชื่อเล่นเพื่อดูประวัติที่นี่", "输入昵称开始游戏后，即可在这里查看记录。"])
- phrases.set("Level 1 started",["เริ่มด่าน 1 แล้ว", "已开始第 1 关"])
- phrases.set("Cleared {0}/10",["ผ่านแล้ว {0}/10 ด่าน", "已通过 {0}/10 关"])
- phrases.set("Scores update when you clear a level.",["คะแนนจะอัปเดตเมื่อผ่านแต่ละด่าน", "每次过关后更新分数。"])
- phrases.set("Recent games are only available in this session.",["ประวัติเกมดูได้เฉพาะรอบนี้เท่านั้น", "最近游戏仅在本次会话中可见。"])
- phrases.set("Back to Top 20",["กลับไปท็อป 20", "返回前 20 名"])
+ phrases.set("One entry per game",["หนึ่งเกมต่อหนึ่งรายการ", "每局单独排名"])
+ phrases.set("Start a game with a nickname to join the Top 20.",["ใส่ชื่อเล่นแล้วเริ่มเกมเพื่อลุ้นติดท็อป 20", "输入昵称开始游戏，争取进入前 20 名。"])
+ phrases.set("Choose any nickname. Each game gets its own public entry, even if you reuse a name.",["เลือกชื่อเล่นได้ตามใจ ใช้ชื่อเดิมซ้ำได้ แต่ละเกมจะแยกกันบนกระดานคะแนนสาธารณะ", "昵称可以重复使用。每局游戏都会单独参与公开排名。"])
+ phrases.set("Choose any nickname. Each game gets its own entry on this device.",["เลือกชื่อเล่นได้ตามใจ แต่ละเกมจะแยกกันบนกระดานคะแนนในเครื่องนี้", "昵称可以重复使用。每局游戏都会在本设备上单独排名。"])
+ phrases.set("Update the leaderboard API.",["โปรดอัปเดต API ของกระดานคะแนน", "请更新排行榜 API。"])
+ phrases.set("Choose any nickname at the market. Each new game starts at 0 Karma and updates the same entry after each level. You can use the same name again. Only the 20 highest scores appear. Guest and practice games are unranked.",["เลือกชื่อเล่นตอนเริ่มเกมที่ตลาด แต่ละเกมเริ่มที่ 0 แต้มบุญและอัปเดตคะแนนในรายการเดิมเมื่อผ่านแต่ละด่าน ใช้ชื่อเดิมเล่นอีกได้ กระดานจะแสดงเฉพาะ 20 คะแนนสูงสุด การเล่นแบบผู้เยี่ยมชมและโหมดฝึกซ้อมไม่จัดอันดับ", "在市场输入昵称，每局从 0 点福气值开始。每过一关就更新本局成绩。昵称可以重复使用，每局单独排名。排行榜只显示最高的 20 个成绩。游客和练习模式不参与排名。"])
  const button = document.getElementById('language')
  const picker = document.getElementById('languages')
  const options = [...picker.querySelectorAll('button[lang]')]
