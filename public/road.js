@@ -7,7 +7,7 @@ const places=[
  ['Denim & Make-up','NOON','Get dressed','Find jeans, a bow, a bag and lipstick. Jump over moving racks.','You’re ready! Ask for directions at the language school.'],
  ['Chinese Class','1 PM','Say hello','Collect the characters and build a sentence.','你好，我来了！'],
  ['Archery Field','2 PM','Lower the bridge','Shoot three targets to lower the bridge.','The bridge is down. The film crew is still shooting.'],
- ['Police Film Set','3 PM','Cross the set','Wait for green at each light. The chase starts at the second one.','That’s a wrap! Take the quiet path past the temple.'],
+ ['Police Film Set','3 PM','Cross the set','Cross on green. The 35s chase starts after the second light.','That’s a wrap! Take the quiet path past the temple.'],
  ['Temple Garden','4 PM','Help the chick','Stop on the pink lotus for 2 seconds to meditate.','Head to the photo call. The press are waiting!'],
  ['Photo Call','6 PM','Strike a pose','Follow four pose cues on the stars. Jump over the flashes.','Photos done! Head backstage.'],
  ['The Fanmeet','8 PM','Power the stage','Light three switches and find the stage pass. Bint is waiting!','There’s Bint! Walk over to sing with her.']
@@ -60,7 +60,9 @@ const contacts=new Set()
 // The boutique's moving walkways only carry Ponor while her feet are on them.
 const runways=[[620,1250,51],[2030,2720,-40],[3360,3990,61],[4930,5380,-42]]
 const poseIcons=['←','→','↑','♥']
+const chaseSeconds=35
 let challenge=null,drainClock=0,deadline=0,poseHold=0
+let retakeReason='',lastChaseSecond=0
 const currentID=()=>tasks[index].findIndex((o,i)=>!ready(i))
 const isStone=o=>o?.[2]==='stone'
 const platformX=([cx,,w,range=0],t=time)=>cx+range*Math.sin(t*1.57+cx)
@@ -140,7 +142,7 @@ function objective(){
  if(o[2]==='phrase')return 'Go to the board to build your greeting.'
  if(o[2]==='archery')return 'Walk to the bow stand to take a shot.'
  if(index===4)return ['Find {0} in order.  你好，我来了！',o[2]]
- if(index===6&&j===4)return 'Reach the clapperboard before time runs out!'
+ if(deadline)return j===4?'Run to the clapperboard!':'Cross on green and run to the clapperboard.'
  if(index===7&&isStone(o))return 'Land on each glowing stone.'
  if(index===7&&j===4)return 'Jump over the bell and find the lost chick.'
  if(index===7&&j===6)return 'Take the chick up to the nest on the right.'
@@ -176,7 +178,7 @@ function complete(i){
   energy=100;drainClock=0
   notice('Fully charged! Pick up four more bags.',2.4)
  }
- if(index===6&&i===1){deadline=time+29;notice('Action! Reach the clapperboard in 29 seconds.',2.3)}
+ if(index===6&&i===1)startChase()
  if(full()){deadline=0;notice(objective(),3)}
 }
 function hasJeans(){return index>3||index===3&&ready(0)}
@@ -201,7 +203,42 @@ function send(){
  flight={x:base()+targetPos(o),y:o[1],start:time,sx:trailX,sy:trailY,i}
  tone(520)
 }
+function startChase(){
+ deadline=time+chaseSeconds
+ lastChaseSecond=chaseSeconds
+ notice(['Checkpoint! Reach the clapperboard in {0} seconds.',chaseSeconds],3)
+}
+function pauseForRetake(reason){
+ if(retakeReason)return
+ retakeReason=reason
+ resetInput()
+ const flat=reason==='battery'
+ putText($('retakeTitle'),flat?'Battery empty':'Time’s up!')
+ putText($('retakeText'),flat?'The call dropped at 0%. Monkey will recharge your phone so you can restart Level 7 with 100%.':['You cleared the first two lights. Try again from the second light with {0} seconds on the clock.',chaseSeconds])
+ putText($('retakeRun'),flat?'Restart Level 7':'Retry chase')
+ $('retake').showModal()
+ tone(flat?160:245,.04)
+}
+function retryFilmSet(){
+ if(!retakeReason)return
+ const flat=retakeReason==='battery'
+ retakeReason=''
+ $('retake').close()
+ resetInput()
+ if(flat){reconnectNow();return}
+ // Restore the two cleared lights only. Never duplicate hearts or power banks.
+ done=3;stopped=-1;face=1;contacts.clear();sparkles.length=0
+ x=base()+tasks[6][1][0]+10;y=trailY=F;trailX=x-45;vy=jumps=0
+ flash=iframe=0
+ startChase()
+}
+$('retakeRun').onclick=retryFilmSet
+$('retake').oncancel=e=>{e.preventDefault();retryFilmSet()}
 function reconnect(){
+ if(index===6){pauseForRetake('battery');return}
+ reconnectNow()
+}
+function reconnectNow(){
  moments[index].energy=100;spawn(index,true);notice('Call dropped! Monkey plugs you in. Calling Bint back…',1.5)
 }
 function hurt(){
@@ -221,7 +258,7 @@ function handleObjective(u,dt){
   // The light swings across a fixed crossing. Wait at its near edge for green.
   if(local()>=ax-25&&red(j)){
    x=base()+ax-25
-   if(stopped!==j){stopped=j;hurt();if(!reconnectUntil)notice('Red light! Wait for green.',.8)}
+   if(stopped!==j){stopped=j;hurt();if(!reconnectUntil&&!retakeReason)notice('Red light! Wait for green.',.8)}
   }else if(local()>=ax)complete(j)
  }else if(t==='lotus'){
   const resting=atLotus()&&!keys.left&&!keys.right
@@ -239,6 +276,7 @@ function handleObjective(u,dt){
  }else if(d<40&&Math.abs(y-42-ay)<47)complete(j)
 }
 function tickRoad(dt){
+ if(retakeReason)return
  if(reconnectUntil){
   if(time<reconnectUntil)return
   reconnectUntil=0;showCall();until=0
@@ -251,11 +289,14 @@ function tickRoad(dt){
   }
  }
  if(challenge){tickCue(dt);return}
- if(deadline&&time>=deadline){
-  // Restart just the chase, keeping collected hearts and chargers spent.
-  done=3;deadline=time+29;stopped=-1
-  x=base()+1720;y=trailY=F;trailX=x-45;vy=jumps=0
-  notice('One more take! Race to the clapperboard.',1.8)
+ if(deadline){
+  if(time>=deadline){pauseForRetake('timeout');return}
+  const left=Math.ceil(deadline-time)
+  if(left!==lastChaseSecond){
+   lastChaseSecond=left
+   if(left===5)notice('5 seconds left!',1.35)
+   if(left===5||left<=3)tone(720,.03)
+  }
  }
  const u=Number(keys.right)-Number(keys.left)
  if(u||vy||flight)lastActivity=time
@@ -269,7 +310,7 @@ function tickRoad(dt){
  }
  const a=nextTask()
  let edge=index===9?W-95:W
- if(a)edge=Math.min(edge,a[0]+(a[2]==='lotus'?0:a[2]==='stone'?48:['phrase','rally','karaoke'].includes(a[2])?32:80))
+ if(a)edge=Math.min(edge,a[0]+(a[2]==='lotus'||a[2]==='slate'?0:a[2]==='stone'?48:['phrase','rally','karaoke'].includes(a[2])?32:80))
  if(index===9&&local()>=stageStart-8&&y>376)edge=stageStart-8
  const belt=index===3&&oy===F&&vy===0?runways.find(([lo,hi])=>local()>=lo&&local()<hi):null
  x=base()+clamp(local()+(u*164+(belt?.[2]||0))*dt,42,edge)
@@ -301,7 +342,7 @@ function tickRoad(dt){
  }
  iframe=Math.max(0,iframe-dt);flash=Math.max(0,flash-dt)
  handleObjective(u,dt)
- if(reconnectUntil||challenge)return
+ if(reconnectUntil||challenge||retakeReason)return
  const [hx,hy]=heartPos[index]
  if(!stamp&&Math.hypot(local()-hx,y-44-hy)<49){
   stamp=1;react('cheer');hearts++;shields++;notice('+75 Good Karma! Your shield is ready.',1.4);tone(980);pop(x,y-45,'#ffdb7c')
@@ -948,10 +989,6 @@ function routeLabel(){
  box(288,497,156,36,'#314a61',13)
  text(score.toLocaleString('en-GB')+' '+tr('Karma'),366,522,19,'#aff7e7',144)
  if(challenge){text(tr(activityTitle()),144,522,21,cream,265);return}
- if(deadline){
-  const near=a[2]==='beam'&&a[0]-local()<235
-  text('◷ '+Math.ceil(deadline-time)+'s   ·   '+tr(near?(red(id)?'STOP':'GO'):names[a[2]])+'  →',144,522,20,deadline-time<6?'#ffb8c3':cream,269);return
- }
  if(atLotus()){
   if(!stillTime)text(tr('Release the arrows'),144,522,19,cream,269)
   else{
@@ -978,10 +1015,17 @@ function routeLabel(){
 function topBar(){
  box(0,0,450,70,'#142942f5')
  text((index+1)+'/10  '+tr(places[index][0]),130,27,20,cream,242)
- text(tr(clock()),303,27,18,'#ffcfac',91)
+ if(deadline){
+  const left=Math.max(0,deadline-time)
+  const colour=left<=5?'#ff97ae':left<=10?'#ffdb91':'#a1e8db'
+  box(257,4,91,31,colour,10)
+  text(Math.ceil(left)+'s',302,28,24,'#10263e',80)
+  box(9,61,227,3,'#46607a',1.5)
+  if(left>0)box(9,61,227*left/chaseSeconds,3,colour,1.5)
+ }else text(tr(clock()),303,27,18,'#ffcfac',91)
  box(358,7,74,26,cream,5);box(431,15,5,10,cream)
  box(362,11,66*energy/100,18,energy>30?'#82e1b5':'#ff7186',2);text(energy+'%',395,26,17,ink)
- text(full()?tr('Ready  ✓'):tr(index===7&&!ready(0)?'Meditate':places[index][2])+'   '+tasks[index].filter((o,i)=>ready(i)).length+'/'+tasks[index].length,127,55,19,'#ffe5b7',234)
+ text(full()?tr('Ready  ✓'):tr(deadline?'Chase':index===7&&!ready(0)?'Meditate':places[index][2])+'   '+tasks[index].filter((o,i)=>ready(i)).length+'/'+tasks[index].length,127,55,19,'#ffe5b7',234)
  text((index>1||index===1&&full()?'📼  ':'')+'♥ '+hearts+'   '+tr('Shield')+' '+shields,343,55,18,'#ffcbdd',186)
  box(0,66,450,4,'#59758b');box(0,66,450*x/(W*10),4,'#ffb8ce')
 }
@@ -1064,7 +1108,7 @@ for(const k of ['left','right']){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held[e.pointerId]=k;keys[k]=true;b.classList.add('on')}
  b.onlostpointercapture=b.onpointerup=b.onpointercancel=e=>{if(held[e.pointerId]===k){keys[k]=false;delete held[e.pointerId];b.classList.remove('on')}}
 }
-function paused(){return $('keepsake').open||localeUI.open()||$('join').open||$('board').open||$('editor').open||document.hidden||$('guide').open||$('atlas').open}
+function paused(){return !!retakeReason||$('keepsake').open||localeUI.open()||$('join').open||$('board').open||$('editor').open||document.hidden||$('guide').open||$('atlas').open}
 window.onkeydown=e=>{
  if(paused()||!['walk','duet'].includes(mode))return
  if(['Space','ArrowUp','ArrowLeft','ArrowRight','KeyM'].includes(e.code))e.preventDefault()
@@ -1127,6 +1171,7 @@ function frame(now){
    const h=Math.min(1/120,dt);dt-=h;time+=h
    if(mode==='walk')tickRoad(h)
    else if(mode==='duet')tickCue(h)
+   if(retakeReason)break
    if(mode==='end'&&time-chapter>.35)$('panel').hidden=false
    for(let k=sparkles.length-1;k>=0;k--){
     const p=sparkles[k];p.x+=p.vx*h;p.y+=p.vy*h;p.vy+=213*h;p.l-=h;if(p.l<=0)sparkles.splice(k,1)

@@ -16,7 +16,7 @@ The game still uses version 1.0. Five bags at the Banana Chip Market confirm you
 4. Collect the jeans, bow, bag and lipstick. Ride the green walkways and jump over the pink ones to finish the outfit.
 5. Collect the gold characters, then arrange the three word cards to say 你好，我来了！
 6. Visit three bow stands. Hold to draw and release when the dot turns green. Adjust the power for each distance to lower the bridge.
-7. Cross on green. The second crossing starts a 29 second chase. Missing the deadline restarts the chase.
+7. Cross on green. After the second light, the clock beside the battery counts down from 35 seconds. Reach the clapperboard before time runs out. Tap Retry chase to start again at the second light. At 0% battery, restart Level 7 with a full charge.
 8. Release the arrows on the pink lotus for two seconds. Follow the glowing stones and return the chick to its nest.
 9. Follow four photo cues. Face left, face right, jump and pose with Monkey.
 10. Light three switches and get the pass. Jump onto the stage to meet Bint. Tap the name shown as each note reaches the circle. Sing all ten notes for the reunion photo.

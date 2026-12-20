@@ -313,6 +313,11 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 #pad .word{font-size:22px}
 #pad .word:disabled{background:#354d66;color:#becdda}
 #pad[data-kind="rally"] .dir.on{background:#a1e8db}
+#retake{width:min(90vw,355px);padding:20px;text-align:center}
+#retake small{font-size:14px;letter-spacing:.6px}
+#retake h2{margin:8px 0;font-size:clamp(24px,7vw,30px);line-height:1.18}
+#retake p{font-size:16px;line-height:1.45;text-wrap:pretty;margin:10px 0 17px}
+#retake button{width:100%;min-height:46px;font-size:16px}
 </style>
 <main>
 <header><strong id="brand">PONOR’S ARCADE</strong><div id="line" role="status" hidden><span class="caller"></span><span id="lineText">Bint · On call</span><i></i><i></i><i></i><i></i></div><button type="button" id="language" aria-label="Language" aria-controls="languages" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span>EN</span></button><button id="audio">♫ Play sound</button></header>
@@ -347,6 +352,12 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 <p id="scope"></p><div id="results"><table><thead><tr><th>#</th><th>Player</th><th>Level</th><th>Karma</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Clear a level to get on the board.</p></div>
 <p id="feedback" role="status"></p>
 <div class="row"><small>Best Karma per nickname</small><button id="refresh">Refresh</button></div>
+</dialog>
+<dialog id="retake" aria-labelledby="retakeTitle" aria-describedby="retakeText">
+<small>Police Film Set</small>
+<h2 id="retakeTitle"></h2>
+<p id="retakeText"></p>
+<button id="retakeRun" type="button" autofocus></button>
 </dialog>
 <dialog id="guide" aria-labelledby="helpTitle">
 <div class="row sheetHead"><h2 id="helpTitle">How to play</h2><button class="close" aria-label="Close help">×</button></div>
@@ -383,12 +394,12 @@ html:not(:lang(en)) main:not(.playing){width:min(100%,505px,max(304px,calc(var(-
 <label id="cropTools" hidden>Zoom <input id="zoom" type="range" min="1" max="4" step=".01" value="1"></label>
 <div class="row actions"><button id="original" class="light">Use original</button><button id="applyFace">Use this face</button></div></dialog>
 <audio id="track" preload="auto" loop playsinline src="duet.mp3"></audio>
-<script src="language.js?v=1.0-doublejump"></script>
+<script src="language.js?v=1.0-chase"></script>
 <script src="cast.js?v=1.0-journey"></script>
 <script src="controls.js?v=1.0-journey"></script>
 <script src="scores.js?v=1.0-variety"></script>
 <script src="journey.js?v=1.0-variety"></script>
 <script src="activities.js?v=1.0-variety"></script>
-<script src="road.js?v=1.0-doublejump"></script>
+<script src="road.js?v=1.0-chase"></script>
 <script src="photo.js?v=1.0-journey"></script>
 </html>
