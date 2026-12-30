@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="en-GB" data-board="shared"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-GB" data-board="shared">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#112441">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -7,6 +9,24 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ponor’s Arcade">
 <title>Ponor’s Arcade | Who Drained My Battery?!</title>
+<meta name="description" content="Ponor has 20% battery and 10 stops to go. Team up with Monkey to keep Bint on the line all the way to the fanmeet!">
+<link rel="canonical" href="https://whodrainedmybattery.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ponor’s Arcade">
+<meta property="og:title" content="Who Drained My Battery?! | Ponor’s Arcade">
+<meta property="og:description" content="Ponor has 20% battery and 10 stops to go. Team up with Monkey to keep Bint on the line all the way to the fanmeet!">
+<meta property="og:url" content="https://whodrainedmybattery.vercel.app/">
+<meta property="og:image" content="https://whodrainedmybattery.vercel.app/ponor-share-v1.jpg">
+<meta property="og:image:secure_url" content="https://whodrainedmybattery.vercel.app/ponor-share-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ponor runs beside the river as Monkey swings with her power bank. Her battery is at 20%.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who Drained My Battery?! | Ponor’s Arcade">
+<meta name="twitter:description" content="Ponor has 20% battery and 10 stops to go. Team up with Monkey to keep Bint on the line all the way to the fanmeet!">
+<meta name="twitter:image" content="https://whodrainedmybattery.vercel.app/ponor-share-v1.jpg">
+<meta name="twitter:image:alt" content="Ponor runs beside the river as Monkey swings with her power bank. Her battery is at 20%.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* Paint the root as well as the page, including the areas behind phone controls. */
@@ -371,6 +391,8 @@ main:not(.playing) footer a{text-decoration:none;color:#a9e8dc}
 @media(prefers-reduced-motion:reduce){main:not(.playing) #ring .caller{animation:none}}
 
 </style>
+</head>
+<body>
 <main>
 <header><strong id="brand">PONOR’S ARCADE</strong><div id="line" role="status" hidden><span class="caller"></span><span id="lineText">Bint · On call</span><i></i><i></i><i></i><i></i></div><button type="button" id="language" aria-label="Language" aria-controls="languages" aria-haspopup="dialog"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span>EN</span></button><button id="audio">♫ Play sound</button></header>
 <div class="mast"><h1>Who Drained My Battery?!</h1><p id="goal">Keep Bint on the line for all 10 stops.</p></div>
@@ -461,4 +483,5 @@ main:not(.playing) footer a{text-decoration:none;color:#a9e8dc}
 <script src="activities.js?v=1.0-variety"></script>
 <script src="road.js?v=1.0-home"></script>
 <script src="photo.js?v=1.0-journey"></script>
+</body>
 </html>
